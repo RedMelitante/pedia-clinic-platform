@@ -1,0 +1,50 @@
+# Decisions log
+
+Decisions made on the open questions in the starter pack. Newest first within each section.
+Anything marked **NEEDS SIGN-OFF** is a working default only and must be confirmed by the named person before real patient data is handled.
+
+## Approved by the owner (2026-12-03)
+
+### D1 — Who may write clinical data
+
+| Action | owner (non-doctor) | doctor | secretary |
+|---|---|---|---|
+| Record vitals | no | yes | yes |
+| Record a dose given in the clinic | no | yes | no |
+| Encode historical (baby book) doses | no | yes | yes, saved as **unverified** until a doctor confirms |
+| Visit notes, diagnoses, prescriptions, certificates | no | yes | no |
+| Read clinical records | yes | yes | yes (no editing controls for notes) |
+
+- A non-doctor owner has no clinical write access.
+- An owner who is also a doctor holds both roles. `clinic_members` therefore stores a set of roles per member (final column design in the M1 plan); `has_clinic_role(clinic_id, roles[])` checks for overlap.
+- A `nurse` role may be added later (it would take over in-clinic dose recording under the doctor). Not in the MVP.
+- `immunizations` gains `verified_at` and `verified_by` (null = unverified). Unverified historical doses are shown with a clear "unverified" mark. Whether the forecaster may count unverified doses is a clinical question: **NEEDS SIGN-OFF (pediatrician)**. Default until then: they are shown but flagged, and the forecast says it relies on unverified history.
+
+## Decided by Claude on the owner's instruction (2026-12-03)
+
+The owner asked for best-judgment decisions on the remaining gaps. Each can be reversed.
+
+- **D2 — `clinic_id` on every clinic-owned table.** `patient_guardians`, `visit_addenda`, `diagnoses`, `prescription_items` (and every future child table) carry `clinic_id uuid not null`, so one RLS pattern and one isolation test cover all tables (CLAUDE.md rule 1). A database test in `supabase/tests/` fails if a table in `public` lacks RLS or `clinic_id`, unless it is on an explicit allow-list.
+- **D3 — `doctor_profiles` visibility.** The profile belongs to the user, not a clinic. It is readable by members of any clinic the doctor is an active member of, and writable only by the doctor. It is on the allow-list in D2.
+- **D4 — Same family at two clinics.** Patients and guardians are per clinic; the same child at two clinics is two separate records. Each clinic is its own Personal Information Controller, so records are not shared across clinics.
+- **D5 — Error tracking and analytics.** None in M0–M8. Before the pilot (M9) we propose a tool configured to scrub personal data; until then, logging goes through `lib/log.ts` (IDs only) and `console.*` is a lint error elsewhere.
+- **D6 — Auth emails.** Local development uses the mail catcher that ships with the Supabase CLI. A transactional email provider for staging/production is chosen before M9.
+- **D7 — Shared devices.** M1 ships the idle timeout (default 30 minutes) with a normal re-login. The quick PIN unlock is deferred until after the pilot feedback.
+- **D8 — Hosting, SMS, payments.** Keep the defaults in the docs: Vercel, Semaphore (behind the messaging interface), PayMongo (phase 2).
+- **D9 — i18n.** A plain typed strings file (`lib/i18n/`) with a `t()` helper; no i18n library until Filipino is actually added.
+- **D10 — CI.** In addition to the ROADMAP list (lint, typecheck, unit tests, DB tests), CI runs a production build and a Playwright smoke test.
+- **D11 — Toolchain versions.** Use the versions the official scaffolding tools install; upgrade TypeScript majors only once Next.js supports them.
+- **D12 — Working name.** `pedia-clinic-platform` / "Pedia Clinic" until the owner picks the product name and domain.
+
+## Still open — needs a specific person
+
+| Item | Who | Needed by |
+|---|---|---|
+| Product name, domain, pricing, trial length | Owner | M9 |
+| Advising pediatrician who signs off reference data | Owner | M5 |
+| Corrected-age rules for preterm babies | Pediatrician — **NEEDS SIGN-OFF** | M2 (display), M5 |
+| Preterm growth chart source and licence | Pediatrician — **NEEDS SIGN-OFF** | M5 |
+| All datasets in `docs/CLINICAL_DATA.md` | Pediatrician — **NEEDS SIGN-OFF** | M4–M7 |
+| Whether unverified historical doses count in the forecast | Pediatrician — **NEEDS SIGN-OFF** | M6 |
+| Consent to process a minor's health record (beyond SMS consent), privacy notice, Data Processing Agreement, NPC registration, breach notification rules | Lawyer / privacy adviser — **NEEDS SIGN-OFF** | M9, before any real patient data |
+| Dangerous-drug prescription handling and S2 rules | Lawyer / pediatrician — **NEEDS SIGN-OFF** | M7 |

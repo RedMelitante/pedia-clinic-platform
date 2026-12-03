@@ -11,6 +11,7 @@ Before starting any task, read:
 - `docs/ARCHITECTURE.md` — stack, data model, security
 - `docs/ROADMAP.md` — milestones and the current task
 - `docs/CLINICAL_DATA.md` — rules for medical reference data
+- `docs/DECISIONS.md` — decisions made on open questions, and what still needs sign-off
 
 ## Stack (do not change without asking)
 - **Next.js** (latest stable, App Router) + **TypeScript** in strict mode

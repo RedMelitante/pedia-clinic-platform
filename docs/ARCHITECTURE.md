@@ -38,7 +38,7 @@ Supabase (Singapore)
 
 ## 3. Multi-tenancy and roles
 - Tenant = **clinic**. Every clinic-owned table has `clinic_id uuid not null`.
-- `clinic_members (clinic_id, user_id, role)` where role ∈ `owner | doctor | secretary`.
+- `clinic_members (clinic_id, user_id, role)` where role ∈ `owner | doctor | secretary`. A member can hold more than one role (an owner who is also a doctor); see `docs/DECISIONS.md` D1 for the write-permission matrix.
 - Helper SQL functions used by policies:
   - `is_clinic_member(clinic_id)` → true if `auth.uid()` belongs to that clinic
   - `has_clinic_role(clinic_id, roles text[])`
@@ -50,6 +50,7 @@ Supabase (Singapore)
 
 ## 4. Data model (first version)
 All tables: `id uuid primary key default gen_random_uuid()`, `created_at`, `updated_at`, `created_by`. Clinical tables also `deleted_at`.
+Every clinic-owned table, including child tables such as `patient_guardians`, `visit_addenda`, `diagnoses` and `prescription_items`, also has `clinic_id uuid not null` even where it is not repeated in the lists below (see `docs/DECISIONS.md` D2). `doctor_profiles` is the one user-owned exception (D3).
 IDs are UUIDs so the app can later create records offline.
 
 **Clinic & people**
@@ -69,7 +70,7 @@ IDs are UUIDs so the app can later create records offline.
 - `visit_addenda` — visit_id, author_id, text
 - `vitals` — clinic_id, patient_id, visit_id, measured_at, weight_g, length_cm, height_cm, head_circ_cm, temp_c, heart_rate, resp_rate, o2_sat
 - `diagnoses` — visit_id, icd10_code, description, is_primary
-- `immunizations` — clinic_id, patient_id, visit_id (nullable for historical), vaccine_code, product_name, lot_no, expiry_date, dose_label, site, route, given_on, given_by, source (clinic_stock/brought/elsewhere), is_historical
+- `immunizations` — clinic_id, patient_id, visit_id (nullable for historical), vaccine_code, product_name, lot_no, expiry_date, dose_label, site, route, given_on, given_by, source (clinic_stock/brought/elsewhere), is_historical, verified_at, verified_by (historical doses encoded by a secretary stay unverified until a doctor confirms — D1)
 - `prescriptions` — clinic_id, patient_id, visit_id, doctor_id, weight_used_g, status, printed_at
 - `prescription_items` — prescription_id, generic_name, brand_name, strength, form, dose, frequency, duration, quantity, instructions, dose_calc jsonb (inputs + result shown to doctor), is_dangerous_drug
 - `documents` — clinic_id, patient_id, visit_id, type (med_cert/fit_to_school/clearance/vaccine_record/attachment), template_id, content jsonb, file_path
