@@ -26,6 +26,23 @@ export async function auditPrint(
 ): Promise<void> {
   const input = schema.parse({ clinicId, entity, entityId });
   const { supabase } = await requireClinic(input.clinicId);
+  // Prescriptions and certificates also keep the time they were first printed.
+  if (input.entity === "prescriptions") {
+    await supabase
+      .from("prescriptions")
+      .update({ printed_at: new Date().toISOString() })
+      .eq("id", input.entityId)
+      .eq("clinic_id", input.clinicId)
+      .eq("status", "final")
+      .is("printed_at", null);
+  } else if (input.entity === "documents") {
+    await supabase
+      .from("documents")
+      .update({ printed_at: new Date().toISOString() })
+      .eq("id", input.entityId)
+      .eq("clinic_id", input.clinicId)
+      .is("printed_at", null);
+  }
   await recordAudit(supabase, {
     clinicId: input.clinicId,
     action: "print",

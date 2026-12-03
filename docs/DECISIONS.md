@@ -88,6 +88,16 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D45 — Unverified doses in the forecast.** Counted, with a clear notice that the forecast relies on unconfirmed history (the default from D1). **NEEDS SIGN-OFF (pediatrician).**
 - **D46 — Forms keep what was typed.** After a validation error every form keeps its values. "Add another" forms clear after a successful save.
 
+## Decided during M7 (2026-12-03)
+
+- **D47 — Print views instead of a PDF library.** Prescriptions and certificates are designed print pages; the browser prints them or saves them as PDF. This avoids a new dependency and keeps one layout for screen and paper. Every print is audited and the first print time is stored.
+- **D48 — Dangerous drugs.** The doctor ticks "dangerous drug" on a medicine. Such items stay in the chart but are never printed on the ordinary prescription; the screen says to write them on the official DOH special prescription form. The S2 number is stored in the doctor profile. There is no built-in list of dangerous drugs. **NEEDS SIGN-OFF (lawyer / pediatrician)** on this handling.
+- **D49 — Prescription life cycle.** Draft, final, void. Only the doctor who wrote it can change a draft, finalise it or void it. Finalising needs the doctor's PRC number and at least one medicine, and freezes the prescription (enforced in the database). The weight shown is the latest recorded weight when the prescription was started.
+- **D50 — Certificate wording.** Built-in starting texts live in `lib/certificates.ts` and contain no clinical judgement beyond what the doctor types. Clinics can replace them in Settings; placeholders are filled from the chart, and the diagnosis placeholder uses the doctor's own diagnosis text from the latest visit. The doctor reviews the text before issuing; an issued certificate cannot be edited. **NEEDS SIGN-OFF (pediatrician)** on the built-in wording.
+- **D51 — Favourites are personal.** Each doctor keeps their own favourite medicines per clinic, typed by them. Nothing is pre-filled.
+- **D52 — Dose helper.** Works only from signed-off rules in `reference-data/dosing/`. It shows the rule, the weight, the multiplication and any maximum applied, and never fills the dose field by itself. It refuses when the weight is missing, the child is below the rule's minimum age, or the number of doses a day is not in the rule. **NEEDS SIGN-OFF (pediatrician)** on the rule format.
+- **D53 — Attachments.** Doctors and secretaries upload PDF, PNG or JPEG files up to 10 MB into a private bucket, in a folder per clinic and patient. Files open through a link that lasts one minute, after a membership check, and each opening is audited. Only doctors take a document off the chart; the file is kept (soft delete).
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |
