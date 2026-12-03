@@ -15,7 +15,13 @@ import {
 } from "@/components/ui/sheet";
 import { t } from "@/lib/i18n";
 
-export function MobileNav() {
+export function MobileNav({
+  clinicId,
+  clinicName,
+}: {
+  clinicId: string;
+  clinicName: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -27,11 +33,11 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent side="left" className="w-72">
         <SheetHeader>
-          <SheetTitle>{t("app.name")}</SheetTitle>
+          <SheetTitle>{clinicName}</SheetTitle>
           <SheetDescription>{t("nav.menuTitle")}</SheetDescription>
         </SheetHeader>
         <nav aria-label={t("nav.label")} className="px-3">
-          <NavList onNavigate={() => setOpen(false)} />
+          <NavList clinicId={clinicId} onNavigate={() => setOpen(false)} />
         </nav>
       </SheetContent>
     </Sheet>

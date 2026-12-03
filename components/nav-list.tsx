@@ -10,14 +10,21 @@ import { cn } from "@/lib/utils";
 const itemClass =
   "flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
-export function NavList({ onNavigate }: { onNavigate?: () => void }) {
+export function NavList({
+  clinicId,
+  onNavigate,
+}: {
+  clinicId: string;
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname();
+  const base = `/c/${clinicId}`;
 
   return (
     <ul className="flex flex-col gap-1">
-      {navItems.map(({ labelKey, icon: Icon, href }) => {
+      {navItems.map(({ labelKey, icon: Icon, path }) => {
         const label = t(labelKey);
-        if (!href) {
+        if (path === undefined) {
           return (
             <li key={labelKey}>
               <span
@@ -33,7 +40,8 @@ export function NavList({ onNavigate }: { onNavigate?: () => void }) {
             </li>
           );
         }
-        const active = pathname === href;
+        const href = `${base}${path}`;
+        const active = path === "" ? pathname === base : pathname.startsWith(href);
         return (
           <li key={labelKey}>
             <Link

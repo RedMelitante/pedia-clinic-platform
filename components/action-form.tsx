@@ -1,0 +1,71 @@
+"use client";
+
+import { createContext, useActionState, useContext, type ReactNode } from "react";
+
+import { Button } from "@/components/ui/button";
+import { t, type StringKey } from "@/lib/i18n";
+import { emptyFormState, type FormState } from "@/lib/validation/common";
+
+const FormStateContext = createContext<FormState>(emptyFormState);
+
+/** Field-level error for the enclosing ActionForm, if any. */
+export function useFieldError(name: string): string | undefined {
+  const key = useContext(FormStateContext).fieldErrors?.[name];
+  return key ? t(key) : undefined;
+}
+
+type Props = {
+  action: (state: FormState, formData: FormData) => Promise<FormState>;
+  submitLabel: StringKey;
+  children: ReactNode;
+  submitVariant?: "default" | "outline" | "destructive" | "secondary";
+  className?: string;
+};
+
+/**
+ * A form bound to a server action. Shows the action's error or success
+ * message and disables the button while it runs.
+ */
+export function ActionForm({
+  action,
+  submitLabel,
+  children,
+  submitVariant = "default",
+  className = "flex flex-col gap-4",
+}: Props) {
+  const [state, formAction, pending] = useActionState(action, emptyFormState);
+
+  return (
+    <FormStateContext.Provider value={state}>
+      <form action={formAction} className={className} noValidate>
+        {children}
+        {state.error ? (
+          <p role="alert" className="text-sm font-medium text-destructive">
+            {t(state.error)}
+          </p>
+        ) : null}
+        {state.success ? (
+          <div
+            role="status"
+            className="rounded-md bg-accent p-3 text-sm text-accent-foreground"
+          >
+            <p className="font-medium">{t(state.success)}</p>
+            {state.detail ? (
+              <p
+                className="mt-2 font-mono text-xs break-all select-all"
+                data-testid="form-detail"
+              >
+                {state.detail}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
+        <div>
+          <Button type="submit" variant={submitVariant} disabled={pending}>
+            {pending ? t("common.saving") : t(submitLabel)}
+          </Button>
+        </div>
+      </form>
+    </FormStateContext.Provider>
+  );
+}

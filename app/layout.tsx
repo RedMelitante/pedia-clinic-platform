@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 
-import { AppShell } from "@/components/app-shell";
 import { t } from "@/lib/i18n";
 import "./globals.css";
 
@@ -22,9 +21,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full">
-        <AppShell>{children}</AppShell>
-      </body>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }

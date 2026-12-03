@@ -29,6 +29,10 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+        env:
+          # Placeholders: the build only needs the variables to exist.
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: build-placeholder
 
   db:
     name: Database migrations and RLS tests
@@ -42,8 +46,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Start local database and apply migrations
-        run: pnpm supabase db start
+      - name: Start local Supabase and apply migrations
+        run: pnpm db:start:ci
       - name: Run database tests (pgTAP)
         run: pnpm db:test
       - name: Check generated types are up to date
@@ -64,6 +68,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      - name: Start local Supabase and apply migrations
+        run: pnpm db:start:ci
+      - name: Point the app at local Supabase
+        run: pnpm env:local
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

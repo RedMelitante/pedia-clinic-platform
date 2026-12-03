@@ -59,4 +59,12 @@ Before starting any task, read:
 - Dates and times only through `lib/time.ts`.
 - Supabase clients only from `lib/db/client.ts` (browser) and `lib/db/server.ts` (server).
 - New tables must pass `supabase/tests/000_rls_guard.test.sql` and ship their own cross-clinic isolation test.
-- Buttons, links and inputs are at least 44px; the Playwright smoke test enforces this.
+- Buttons, links and inputs are at least 44px; the Playwright tests enforce this (`expectTouchTargets`).
+
+## Conventions set in M1
+- Every page inside a clinic calls `requireClinic(clinicId)` from `lib/auth.ts`; every server action does too, then checks the role with `can.*` from `lib/roles.ts`. RLS enforces the same rules in the database.
+- Server actions: parse input with a Zod schema from `lib/validation/`, return a `FormState`, and call `recordAudit()` from `lib/audit.ts` for every clinical or staff change.
+- Forms use `components/action-form.tsx` and `components/field.tsx`.
+- Multi-row operations go through SQL functions (`create_clinic`, `create_invite`, `accept_invite`) rather than several client calls.
+- Database tests sign in as fake users with the `tests.login()` helper pattern in `supabase/tests/010_*.sql`.
+- Local setup: `pnpm db:start` then `pnpm env:local` writes `.env.local`.

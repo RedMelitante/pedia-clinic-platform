@@ -10,8 +10,9 @@ import type { Database } from "./types";
  * Security applies to every query (CLAUDE.md rule 2).
  */
 export async function createClient() {
-  const env = publicEnv();
+  // Read cookies first: this marks the page as per-request, so it is never prerendered.
   const cookieStore = await cookies();
+  const env = publicEnv();
 
   return createServerClient<Database>(
     env.NEXT_PUBLIC_SUPABASE_URL,
