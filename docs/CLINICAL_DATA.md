@@ -21,7 +21,10 @@ This software shows growth percentiles, vaccine due dates and dose suggestions t
 | Drug list (generic names, forms, strengths) | `reference-data/drugs/` | Philippine National Formulary / FDA registered products | CSV | Not added |
 | Pediatric dosing rules (mg/kg, max doses) | `reference-data/dosing/` | Pediatrician-approved references | JSON | Not added |
 
-## Immunization schedule format (draft — Claude Code to finalise in M6)
+## Immunization schedule format (finalised in M6)
+
+The full rules are in `reference-data/immunization/README.md`. Files are named `schedule-<version>.json`. The top level also needs `"overdueGraceDays"` (chosen by the pediatrician).
+
 ```json
 {
   "id": "pps-pidsp",

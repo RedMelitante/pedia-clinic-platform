@@ -78,3 +78,8 @@ Before starting any task, read:
 - Clinical reference files are read only through `lib/clinical/reference.ts`, which refuses any dataset without an entry in `reference-data/SIGNOFF.json`. Tests use made-up fixture rows in a temp folder, never real clinical values.
 - A locked visit is frozen in the database (`private.guard_visit_lock`, `private.visit_must_be_open`); new clinical child tables of `visits` should attach the `visit_must_be_open` trigger.
 - Limits in Zod schemas and CHECK constraints for measurements only catch typing mistakes and are listed in `docs/DECISIONS.md` for sign-off.
+
+## Conventions set in M6
+- `ActionForm` keeps typed values after an error; pass `resetOnSuccess` on "add another" forms.
+- Fields that say who verified or gave something are stamped by database triggers from `auth.uid()`, never trusted from the client.
+- Printable pages use `print:hidden` on controls and `PrintButton` with `auditPrint` so every print is audited.

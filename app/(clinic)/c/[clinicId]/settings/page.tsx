@@ -190,7 +190,11 @@ export default async function SettingsPage({
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-6">
-            <ActionForm action={inviteStaff} submitLabel="settings.inviteSend">
+            <ActionForm
+              resetOnSuccess
+              action={inviteStaff}
+              submitLabel="settings.inviteSend"
+            >
               <input type="hidden" name="clinicId" value={clinicId} />
               <Field
                 name="email"

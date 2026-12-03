@@ -84,11 +84,18 @@ Notes from M5:
 - Printing uses the browser's print dialog and is audited.
 
 ### M6 — Immunizations
-- [ ] Record doses (clinic, historical, given elsewhere)
-- [ ] Schedule definition JSON format + loader (blocked until schedules are added and signed off)
-- [ ] Forecaster function with extensive unit tests (on time, late, catch-up, missing history)
-- [ ] Due/overdue/upcoming panel on patient page
-- [ ] Printable vaccine record card
+- [x] Record doses (clinic, historical, given elsewhere)
+- [x] Schedule definition JSON format + loader — built; **the schedules themselves are still missing** (blocked until schedules are added and signed off)
+- [x] Forecaster function with extensive unit tests (on time, late, catch-up, missing history)
+- [x] Due/overdue/upcoming panel on patient page
+- [x] Printable vaccine record card
+
+Notes from M6:
+- **No DOH or PPS/PIDSP schedule yet.** Doses are recorded with the vaccine name as typed. The due/overdue panel says the schedules are not loaded. Adding a schedule file and a sign-off entry turns the forecast on (`reference-data/immunization/README.md`).
+- Doses recorded before a schedule exists have no schedule code, so the forecast will not count them until a doctor re-enters or codes them. A coding tool for old entries should come with the first schedule.
+- The forecaster handles minimum age, minimum interval, catch-up and maximum age. Product-specific, risk-group and seasonal rules are not supported yet (D44).
+- The printable record is the browser print view of the record table, not a designed card or PDF. A PDF card comes with the M7 document work.
+- Clinics cannot yet choose which schedule(s) to show; every signed-off schedule is shown.
 
 ### M7 — Prescriptions, certificates, documents
 - [ ] Prescription editor, favourites, dangerous-drug flag

@@ -410,6 +410,107 @@ export type Database = {
           },
         ];
       };
+      immunizations: {
+        Row: {
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          dose_label: string | null;
+          expiry_date: string | null;
+          given_by: string | null;
+          given_on: string;
+          id: string;
+          is_historical: boolean;
+          lot_no: string | null;
+          notes: string | null;
+          patient_id: string;
+          product_name: string | null;
+          route: string | null;
+          site: string | null;
+          source: Database["public"]["Enums"]["dose_source"];
+          updated_at: string;
+          vaccine_code: string | null;
+          vaccine_name: string;
+          verified_at: string | null;
+          verified_by: string | null;
+          visit_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          dose_label?: string | null;
+          expiry_date?: string | null;
+          given_by?: string | null;
+          given_on: string;
+          id?: string;
+          is_historical?: boolean;
+          lot_no?: string | null;
+          notes?: string | null;
+          patient_id: string;
+          product_name?: string | null;
+          route?: string | null;
+          site?: string | null;
+          source: Database["public"]["Enums"]["dose_source"];
+          updated_at?: string;
+          vaccine_code?: string | null;
+          vaccine_name: string;
+          verified_at?: string | null;
+          verified_by?: string | null;
+          visit_id?: string | null;
+        };
+        Update: {
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          dose_label?: string | null;
+          expiry_date?: string | null;
+          given_by?: string | null;
+          given_on?: string;
+          id?: string;
+          is_historical?: boolean;
+          lot_no?: string | null;
+          notes?: string | null;
+          patient_id?: string;
+          product_name?: string | null;
+          route?: string | null;
+          site?: string | null;
+          source?: Database["public"]["Enums"]["dose_source"];
+          updated_at?: string;
+          vaccine_code?: string | null;
+          vaccine_name?: string;
+          verified_at?: string | null;
+          verified_by?: string | null;
+          visit_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "immunizations_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "immunizations_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "immunizations_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
       patient_guardians: {
         Row: {
           clinic_id: string;
@@ -1002,6 +1103,7 @@ export type Database = {
     Enums: {
       appointment_status: "booked" | "arrived" | "completed" | "cancelled" | "no_show";
       clinic_role: "owner" | "doctor" | "secretary";
+      dose_source: "clinic_stock" | "brought_by_parent" | "given_elsewhere";
       member_status: "invited" | "active" | "removed";
       queue_status: "waiting" | "with_doctor" | "billing" | "finished" | "cancelled";
       sex: "male" | "female";
@@ -1122,6 +1224,7 @@ export const Constants = {
     Enums: {
       appointment_status: ["booked", "arrived", "completed", "cancelled", "no_show"],
       clinic_role: ["owner", "doctor", "secretary"],
+      dose_source: ["clinic_stock", "brought_by_parent", "given_elsewhere"],
       member_status: ["invited", "active", "removed"],
       queue_status: ["waiting", "with_doctor", "billing", "finished", "cancelled"],
       sex: ["male", "female"],
