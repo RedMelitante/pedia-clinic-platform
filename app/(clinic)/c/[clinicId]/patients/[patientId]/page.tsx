@@ -205,15 +205,20 @@ export default async function PatientPage({
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             <VitalsList clinicId={clinicId} rows={vitals ?? []} />
-            {canVitals ? (
-              <div>
+            <div className="flex flex-wrap gap-2">
+              {canVitals ? (
                 <Button asChild variant="outline">
                   <Link href={`/c/${clinicId}/patients/${patientId}/vitals/new`}>
                     {t("vitals.record")}
                   </Link>
                 </Button>
-              </div>
-            ) : null}
+              ) : null}
+              <Button asChild variant="outline">
+                <Link href={`/c/${clinicId}/patients/${patientId}/growth`}>
+                  {t("growth.link")}
+                </Link>
+              </Button>
+            </div>
           </CardContent>
         </Card>
       </div>

@@ -73,10 +73,15 @@ Notes from M4:
 - A wrong vitals entry is removed and entered again rather than edited.
 
 ### M5 — Growth charts
-- [ ] Load WHO LMS tables from `reference-data/growth/` (blocked until data is added and signed off)
-- [ ] LMS z-score/percentile functions + tests against WHO reference values
-- [ ] Charts (weight-for-age, length/height-for-age, weight-for-length/height, BMI-for-age, head circumference) plotted from vitals
-- [ ] Print view for parents
+- [x] Loader for WHO LMS tables from `reference-data/growth/` — built; **the tables themselves are still missing** (blocked until data is added and signed off)
+- [x] LMS z-score/percentile functions + tests — arithmetic tested with synthetic values; the test against WHO reference values runs automatically once a dataset and its `checks.csv` are added
+- [x] Charts (weight-for-age, length/height-for-age, weight-for-length/height, BMI-for-age, head circumference) plotted from vitals
+- [x] Print view for parents
+
+Notes from M5:
+- **No reference tables yet.** Charts plot the child's own measurements and say clearly that percentiles and z-scores are unavailable. Adding the WHO files and a sign-off entry turns on curves and scores with no code change (`reference-data/growth/README.md`).
+- Not built, waiting for the pediatrician: corrected age for preterm babies, preterm charts, and any length/height adjustment (D38).
+- Printing uses the browser's print dialog and is audited.
 
 ### M6 — Immunizations
 - [ ] Record doses (clinic, historical, given elsewhere)

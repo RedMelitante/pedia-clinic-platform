@@ -72,6 +72,13 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D35 — Diagnoses without the ICD-10 list.** Free text typed by the doctor, code left empty. Once a signed-off list exists, a code is accepted only if it is in that list and the description is taken from the list.
 - **D36 — Any doctor of the clinic** can write in an open visit, lock it, and add addenda (doctors cover for each other). Every action is audited with the user who did it.
 
+## Decided during M5 (2026-12-03)
+
+- **D37 — Growth without reference tables.** Until WHO tables are added and signed off, charts show the child's measurements only, with a notice. No placeholder LMS numbers exist anywhere in the repository; tests use synthetic values that are labelled as such.
+- **D38 — Calculation method.** Standard LMS formula with the WHO adjustment beyond ±3 (ARCHITECTURE §5). Between table rows the app uses a straight line; outside a table it gives no result. Age is counted in days on the Manila calendar; monthly tables use 30.4375 days per month. No length/height adjustment and no corrected age yet. **NEEDS SIGN-OFF (pediatrician)** on interpolation, the length/height rule and corrected age.
+- **D39 — Reference lines shown.** z-scores −3, −2, 0, +2, +3, in grey, labelled. The app does not label any result as normal or abnormal.
+- **D40 — Weight-for-length or -height.** The chart uses length if the latest measurement has a length, otherwise height.
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |
