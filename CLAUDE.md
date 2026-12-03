@@ -88,4 +88,10 @@ Before starting any task, read:
 - Printed documents use `components/doctor-letterhead.tsx` (`DoctorLetterhead`, `SignatureBlock`) with `loadDoctorHeader()` from `lib/queries.ts`.
 - Signing a document (final prescription, certificate) needs the doctor's PRC number; the database triggers enforce it and actions map the error to `errors.prcMissing`.
 - Private files: store under `<clinic_id>/<patient_id>/...` in the `attachments` bucket and open them only through a route handler that calls `requireClinic`, audits, and redirects to a one-minute signed URL.
-- When a page shows the same form several times, give each `TextAreaField` its own `id`.
+
+## Conventions set in M8
+- Money: parse and format only with `lib/money.ts` (whole centavos, no floating point). Totals come from `summarize()` in `lib/billing.ts`.
+- Charges and payments are insert-and-void only (`private.guard_money`); never add an edit path.
+- Files under `lib/messaging/` and `lib/reminders/`, and `lib/clinical/immunization.ts`, are also loaded by the Edge Function: relative imports with a `.ts` ending only, no `@/` alias, no Node modules.
+- The reminder job reads candidates only through `reminder_appointment_candidates` and `reminder_vaccine_candidates`, which enforce consent. Do not query guardians directly from the job.
+- When a page shows the same form several times, give each `Field`, `SelectField` and `TextAreaField` its own `id`.

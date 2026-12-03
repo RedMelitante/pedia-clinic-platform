@@ -7,23 +7,25 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { t } from "@/lib/i18n";
 
-type FieldProps = Omit<ComponentProps<typeof Input>, "id"> & {
+type FieldProps = ComponentProps<typeof Input> & {
   name: string;
   label: string;
   hint?: string;
+  /** Set when a page has several fields with the same name. */
+  id?: string;
 };
 
 /** Labelled text input that shows its validation error from the enclosing ActionForm. */
-export function Field({ name, label, hint, required, ...props }: FieldProps) {
+export function Field({ name, label, hint, required, id = name, ...props }: FieldProps) {
   const error = useFieldError(name);
   const describedBy =
-    [hint ? `${name}-hint` : null, error ? `${name}-error` : null]
+    [hint ? `${id}-hint` : null, error ? `${id}-error` : null]
       .filter(Boolean)
       .join(" ") || undefined;
 
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={name}>
+      <Label htmlFor={id}>
         {label}
         {required ? null : (
           <span className="font-normal text-muted-foreground">
@@ -32,7 +34,7 @@ export function Field({ name, label, hint, required, ...props }: FieldProps) {
         )}
       </Label>
       <Input
-        id={name}
+        id={id}
         name={name}
         required={required}
         aria-invalid={error ? true : undefined}
@@ -40,12 +42,12 @@ export function Field({ name, label, hint, required, ...props }: FieldProps) {
         {...props}
       />
       {hint ? (
-        <p id={`${name}-hint`} className="text-sm text-muted-foreground">
+        <p id={`${id}-hint`} className="text-sm text-muted-foreground">
           {hint}
         </p>
       ) : null}
       {error ? (
-        <p id={`${name}-error`} className="text-sm text-destructive">
+        <p id={`${id}-error`} className="text-sm text-destructive">
           {error}
         </p>
       ) : null}
@@ -78,17 +80,25 @@ export function CheckField({ name, label, value, defaultChecked, disabled }: Che
   );
 }
 
-type SelectProps = Omit<ComponentProps<"select">, "id"> & {
+type SelectProps = ComponentProps<"select"> & {
   name: string;
   label: string;
+  id?: string;
 };
 
 /** Labelled native select (works well on tablets) with its validation error. */
-export function SelectField({ name, label, required, children, ...props }: SelectProps) {
+export function SelectField({
+  name,
+  label,
+  required,
+  children,
+  id = name,
+  ...props
+}: SelectProps) {
   const error = useFieldError(name);
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={name}>
+      <Label htmlFor={id}>
         {label}
         {required ? null : (
           <span className="font-normal text-muted-foreground">
@@ -97,18 +107,18 @@ export function SelectField({ name, label, required, children, ...props }: Selec
         )}
       </Label>
       <select
-        id={name}
+        id={id}
         name={name}
         required={required}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${name}-error` : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
         className="h-11 w-full rounded-md border border-input bg-transparent px-3 text-base shadow-xs aria-invalid:border-destructive"
         {...props}
       >
         {children}
       </select>
       {error ? (
-        <p id={`${name}-error`} className="text-sm text-destructive">
+        <p id={`${id}-error`} className="text-sm text-destructive">
           {error}
         </p>
       ) : null}

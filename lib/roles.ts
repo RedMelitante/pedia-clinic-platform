@@ -29,5 +29,10 @@ export const can = {
   recordClinicDose: (roles: readonly ClinicRole[]) => hasAnyRole(roles, ["doctor"]),
   encodeHistoricalDose: (roles: readonly ClinicRole[]) =>
     hasAnyRole(roles, ["doctor", "secretary"]),
+  /** Charges and payments are front-desk work; solo doctors collect too. */
+  manageBilling: (roles: readonly ClinicRole[]) =>
+    hasAnyRole(roles, ["owner", "doctor", "secretary"]),
+  manageHmos: (roles: readonly ClinicRole[]) => hasAnyRole(roles, ["owner", "secretary"]),
+  seeReports: (roles: readonly ClinicRole[]) => hasAnyRole(roles, ["owner", "doctor"]),
   writeClinicalNotes: (roles: readonly ClinicRole[]) => hasAnyRole(roles, ["doctor"]),
 };

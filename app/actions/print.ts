@@ -11,6 +11,7 @@ const PRINTABLE = [
   "vaccine_record",
   "prescriptions",
   "documents",
+  "sales_summary",
 ] as const;
 const schema = z.object({
   clinicId: uuidSchema,

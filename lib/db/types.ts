@@ -113,6 +113,93 @@ export type Database = {
           },
         ];
       };
+      charges: {
+        Row: {
+          amount_centavos: number | null;
+          billed_on: string;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          description: string;
+          id: string;
+          patient_id: string;
+          price_item_id: string | null;
+          quantity: number;
+          unit_centavos: number;
+          updated_at: string;
+          visit_id: string | null;
+          void_reason: string | null;
+          voided_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_centavos?: never;
+          billed_on: string;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          description: string;
+          id?: string;
+          patient_id: string;
+          price_item_id?: string | null;
+          quantity?: number;
+          unit_centavos: number;
+          updated_at?: string;
+          visit_id?: string | null;
+          void_reason?: string | null;
+          voided_by?: string | null;
+        };
+        Update: {
+          amount_centavos?: never;
+          billed_on?: string;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          description?: string;
+          id?: string;
+          patient_id?: string;
+          price_item_id?: string | null;
+          quantity?: number;
+          unit_centavos?: number;
+          updated_at?: string;
+          visit_id?: string | null;
+          void_reason?: string | null;
+          voided_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "charges_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "charges_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "charges_price_item_id_clinic_id_fkey";
+            columns: ["price_item_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "price_items";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "charges_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
       clinic_invites: {
         Row: {
           accepted_at: string | null;
@@ -529,6 +616,48 @@ export type Database = {
           },
         ];
       };
+      hmos: {
+        Row: {
+          active: boolean;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          id: string;
+          name: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          name: string;
+          updated_at?: string;
+        };
+        Update: {
+          active?: boolean;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          name?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "hmos_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       immunizations: {
         Row: {
           clinic_id: string;
@@ -626,6 +755,86 @@ export type Database = {
             columns: ["visit_id", "clinic_id"];
             isOneToOne: false;
             referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
+      message_log: {
+        Row: {
+          body: string;
+          channel: string;
+          clinic_id: string;
+          created_at: string;
+          dedupe_key: string;
+          error_code: string | null;
+          guardian_id: string;
+          id: string;
+          kind: Database["public"]["Enums"]["reminder_kind"];
+          patient_id: string;
+          provider: string;
+          provider_message_id: string | null;
+          sent_at: string | null;
+          status: Database["public"]["Enums"]["message_status"];
+          to_number: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          channel?: string;
+          clinic_id: string;
+          created_at?: string;
+          dedupe_key: string;
+          error_code?: string | null;
+          guardian_id: string;
+          id?: string;
+          kind: Database["public"]["Enums"]["reminder_kind"];
+          patient_id: string;
+          provider: string;
+          provider_message_id?: string | null;
+          sent_at?: string | null;
+          status?: Database["public"]["Enums"]["message_status"];
+          to_number: string;
+          updated_at?: string;
+        };
+        Update: {
+          body?: string;
+          channel?: string;
+          clinic_id?: string;
+          created_at?: string;
+          dedupe_key?: string;
+          error_code?: string | null;
+          guardian_id?: string;
+          id?: string;
+          kind?: Database["public"]["Enums"]["reminder_kind"];
+          patient_id?: string;
+          provider?: string;
+          provider_message_id?: string | null;
+          sent_at?: string | null;
+          status?: Database["public"]["Enums"]["message_status"];
+          to_number?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "message_log_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "message_log_guardian_id_clinic_id_fkey";
+            columns: ["guardian_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "guardians";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "message_log_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
             referencedColumns: ["id", "clinic_id"];
           },
         ];
@@ -761,6 +970,102 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "clinics";
             referencedColumns: ["id"];
+          },
+        ];
+      };
+      payments: {
+        Row: {
+          amount_centavos: number;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          hmo_card_no: string | null;
+          hmo_id: string | null;
+          hmo_loa_no: string | null;
+          hmo_name: string | null;
+          id: string;
+          method: Database["public"]["Enums"]["payment_method"];
+          paid_on: string;
+          patient_id: string;
+          received_by: string | null;
+          reference: string | null;
+          updated_at: string;
+          visit_id: string | null;
+          void_reason: string | null;
+          voided_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          amount_centavos: number;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          hmo_card_no?: string | null;
+          hmo_id?: string | null;
+          hmo_loa_no?: string | null;
+          hmo_name?: string | null;
+          id?: string;
+          method: Database["public"]["Enums"]["payment_method"];
+          paid_on: string;
+          patient_id: string;
+          received_by?: string | null;
+          reference?: string | null;
+          updated_at?: string;
+          visit_id?: string | null;
+          void_reason?: string | null;
+          voided_by?: string | null;
+        };
+        Update: {
+          amount_centavos?: number;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          hmo_card_no?: string | null;
+          hmo_id?: string | null;
+          hmo_loa_no?: string | null;
+          hmo_name?: string | null;
+          id?: string;
+          method?: Database["public"]["Enums"]["payment_method"];
+          paid_on?: string;
+          patient_id?: string;
+          received_by?: string | null;
+          reference?: string | null;
+          updated_at?: string;
+          visit_id?: string | null;
+          void_reason?: string | null;
+          voided_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "payments_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "payments_hmo_id_clinic_id_fkey";
+            columns: ["hmo_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "hmos";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "payments_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "payments_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
           },
         ];
       };
@@ -983,6 +1288,54 @@ export type Database = {
           },
         ];
       };
+      price_items: {
+        Row: {
+          active: boolean;
+          category: Database["public"]["Enums"]["price_category"];
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          id: string;
+          name: string;
+          price_centavos: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          active?: boolean;
+          category?: Database["public"]["Enums"]["price_category"];
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          name: string;
+          price_centavos: number;
+          updated_at?: string;
+        };
+        Update: {
+          active?: boolean;
+          category?: Database["public"]["Enums"]["price_category"];
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          id?: string;
+          name?: string;
+          price_centavos?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "price_items_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       queue_entries: {
         Row: {
           appointment_id: string | null;
@@ -1057,6 +1410,51 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "patients";
             referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
+      reminder_rules: {
+        Row: {
+          clinic_id: string;
+          created_at: string;
+          days_offset: number;
+          enabled: boolean;
+          id: string;
+          kind: Database["public"]["Enums"]["reminder_kind"];
+          template_text: string;
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          created_at?: string;
+          days_offset?: number;
+          enabled?: boolean;
+          id?: string;
+          kind: Database["public"]["Enums"]["reminder_kind"];
+          template_text: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          clinic_id?: string;
+          created_at?: string;
+          days_offset?: number;
+          enabled?: boolean;
+          id?: string;
+          kind?: Database["public"]["Enums"]["reminder_kind"];
+          template_text?: string;
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "reminder_rules_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -1414,6 +1812,38 @@ export type Database = {
         };
         Returns: string;
       };
+      reminder_appointment_candidates: {
+        Args: { p_today: string };
+        Returns: {
+          appointment_id: string;
+          clinic_id: string;
+          clinic_name: string;
+          clinic_phone: string;
+          guardian_id: string;
+          guardian_mobile: string;
+          patient_first_name: string;
+          patient_id: string;
+          starts_at: string;
+          template_text: string;
+        }[];
+      };
+      reminder_vaccine_candidates: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          clinic_id: string;
+          clinic_name: string;
+          clinic_phone: string;
+          days_offset: number;
+          doses: Json;
+          guardian_id: string;
+          guardian_mobile: string;
+          kind: Database["public"]["Enums"]["reminder_kind"];
+          patient_dob: string;
+          patient_first_name: string;
+          patient_id: string;
+          template_text: string;
+        }[];
+      };
       search_patients: {
         Args: { p_clinic_id: string; p_limit?: number; p_query: string };
         Returns: {
@@ -1445,8 +1875,12 @@ export type Database = {
       document_type: "med_cert" | "fit_to_school" | "clearance" | "attachment";
       dose_source: "clinic_stock" | "brought_by_parent" | "given_elsewhere";
       member_status: "invited" | "active" | "removed";
+      message_status: "queued" | "sent" | "failed";
+      payment_method: "cash" | "gcash" | "maya" | "card" | "hmo";
       prescription_status: "draft" | "final" | "void";
+      price_category: "consult" | "vaccine" | "procedure" | "other";
       queue_status: "waiting" | "with_doctor" | "billing" | "finished" | "cancelled";
+      reminder_kind: "appointment" | "vaccine_due" | "vaccine_overdue";
       sex: "male" | "female";
       visit_status: "open" | "locked";
       visit_type: "well_child" | "sick" | "vaccine_only" | "follow_up";
@@ -1568,8 +2002,12 @@ export const Constants = {
       document_type: ["med_cert", "fit_to_school", "clearance", "attachment"],
       dose_source: ["clinic_stock", "brought_by_parent", "given_elsewhere"],
       member_status: ["invited", "active", "removed"],
+      message_status: ["queued", "sent", "failed"],
+      payment_method: ["cash", "gcash", "maya", "card", "hmo"],
       prescription_status: ["draft", "final", "void"],
+      price_category: ["consult", "vaccine", "procedure", "other"],
       queue_status: ["waiting", "with_doctor", "billing", "finished", "cancelled"],
+      reminder_kind: ["appointment", "vaccine_due", "vaccine_overdue"],
       sex: ["male", "female"],
       visit_status: ["open", "locked"],
       visit_type: ["well_child", "sick", "vaccine_only", "follow_up"],
