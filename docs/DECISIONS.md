@@ -45,6 +45,15 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D17 — Audit log readers.** Any clinic member writes audit rows (as themselves only); only owners read them. Rows cannot be changed or deleted by anyone, including privileged database roles.
 - **D18 — Signature images.** Stored in a private bucket under the doctor's own folder; only the doctor can read or replace them, through short-lived signed links.
 
+## Decided during M2 (2026-12-03)
+
+- **D19 — Age display.** Under 14 days: days ("5 d"). Under 3 months: completed weeks ("3 wk"). Under 2 years: completed months ("7 mo"). From 2 years: years and months ("2 y 4 mo"). A display convention only. **NEEDS SIGN-OFF (pediatrician)** on the thresholds.
+- **D20 — Typing-mistake limits on birth details.** Birth weight 200–9000 g, birth length 20–70 cm, gestational age 20–45 weeks. These only reject obvious typos; they are not clinical ranges. **NEEDS SIGN-OFF (pediatrician)** that nothing legitimate is rejected.
+- **D21 — Sibling detection.** One guardian record per mobile number per clinic. Registering a child with a mobile number already on file links the existing guardian, and the form says so before saving. Guardians without a mobile number are never merged automatically.
+- **D22 — Mobile numbers.** Philippine mobile numbers only for now, stored as +639XXXXXXXXX. Landlines and foreign numbers are not accepted in the mobile field (SMS reminders need a PH mobile).
+- **D23 — Registration rights.** Doctors and secretaries register and edit patients and guardians; a non-doctor owner can read but not write (extends D1).
+- **D24 — Allergies.** Free text list as written by the clinic, shown in red on every patient header. A coded allergy list would need signed-off reference data.
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |
