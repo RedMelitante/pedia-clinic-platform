@@ -1,0 +1,53 @@
+# Pedia Clinic Platform — Instructions for Claude Code
+
+## What we are building
+A multi-tenant SaaS for **pediatric clinics in the Philippines**.
+- **Clinic app** (this repo, phase 1): a tablet-first web app for pediatricians, secretaries and clinic owners.
+- **Parent portal** (phase 2): mobile-friendly web pages for parents/guardians.
+- **Parent mobile app** (phase 3): React Native (Expo), Android + iOS from one codebase, in a separate package later.
+
+Before starting any task, read:
+- `docs/PRD.md` — what the product does and why
+- `docs/ARCHITECTURE.md` — stack, data model, security
+- `docs/ROADMAP.md` — milestones and the current task
+- `docs/CLINICAL_DATA.md` — rules for medical reference data
+
+## Stack (do not change without asking)
+- **Next.js** (latest stable, App Router) + **TypeScript** in strict mode
+- **Tailwind CSS** + **shadcn/ui**
+- **Supabase**: Postgres, Auth, Storage, Row Level Security (RLS). Project region: **Singapore**
+- Database schema via **Supabase CLI SQL migrations** in `supabase/migrations/`; TypeScript types generated with `supabase gen types`
+- **supabase-js** with the signed-in user's session for all app queries, so RLS always applies
+- **Zod** for validating every form and server action input
+- **Vitest** (unit), **Playwright** (end-to-end), **pgTAP** or SQL tests for RLS policies
+- **pnpm** as package manager
+- Hosting: **Vercel** by default (decision can change to Cloudflare later)
+
+## Non-negotiable rules
+1. **Patient data is sensitive personal information** under the Philippine Data Privacy Act of 2012 (RA 10173). Every table that holds clinic or patient data has a `clinic_id` column and an RLS policy limiting access to members of that clinic. Every new table ships with an RLS test proving a user from Clinic A cannot read or write Clinic B's rows.
+2. **The Supabase service-role key is never used in browser code or normal request handlers.** It is allowed only in the background jobs listed in `docs/ARCHITECTURE.md` (e.g. the reminder sender).
+3. **Audit everything clinical.** Creating, updating or deleting a clinical record, and opening a patient chart, writes a row to `audit_log` (append-only; no update/delete policy).
+4. **Never invent clinical content.** Vaccine schedules, growth reference tables, dosing rules, drug lists and ICD codes come only from files in `reference-data/` that a pediatrician has signed off (see `docs/CLINICAL_DATA.md`). If the data you need is missing, create a clearly marked placeholder, add a TODO, and tell the user. Never fill clinical values from memory.
+5. **No patient data in logs.** Never print names, birthdays, diagnoses or notes to the console, analytics or error tracking. Log IDs only.
+6. **Medical records are never hard-deleted.** Use `deleted_at` soft-deletes and keep history.
+7. **Time:** store timestamps in UTC; display in `Asia/Manila`. Dates of birth are `date` columns (no time).
+8. **Money:** store as integer centavos, currency PHP.
+9. **Tablet-first UI:** design for iPad and 10-inch Android tablets (portrait and landscape) first, then desktop, then phone. Touch targets at least 44px. Fast to use one-handed during a consult.
+10. **Language:** English UI for now, but keep all user-facing strings in one i18n file so Filipino can be added later.
+
+## How to work
+- Start each roadmap item in **plan mode**: read the docs, propose a plan (files, migrations, tests), and wait for approval before writing code.
+- Keep changes small: one feature per branch/commit.
+- Before saying a task is done, run: `pnpm lint && pnpm typecheck && pnpm test` (and `pnpm test:e2e` when UI flows changed). All must pass.
+- After finishing a task, tick it in `docs/ROADMAP.md` and note anything left undone.
+- When a requirement is unclear — especially clinical, legal, tax or privacy — **ask instead of guessing**.
+- Prefer boring, well-known libraries over clever ones. Ask before adding a new dependency.
+
+## Commands
+(Fill these in as they are created in M0.)
+- `pnpm dev` — run the app locally
+- `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm test:e2e`
+- `pnpm db:start` — local Supabase (`supabase start`)
+- `pnpm db:migrate` — apply migrations locally (`supabase db reset` / `supabase migration up`)
+- `pnpm db:types` — regenerate database types
+- `pnpm db:test` — run RLS/database tests

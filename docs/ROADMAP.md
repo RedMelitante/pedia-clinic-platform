@@ -1,0 +1,96 @@
+# Roadmap — Pedia Clinic Platform
+
+Each milestone is sized for a few Claude Code sessions. Do them in order. Start each one in plan mode.
+Definition of done for every item: tests written and passing, `pnpm lint && pnpm typecheck && pnpm test` green, RLS tests for new tables, box ticked here.
+
+## Phase 1 — Clinic app MVP
+
+### M0 — Project foundation
+- [ ] Next.js + TypeScript strict + Tailwind + shadcn/ui, pnpm
+- [ ] ESLint, Prettier, Vitest, Playwright set up; `pnpm` scripts from CLAUDE.md
+- [ ] Supabase CLI local setup; first migration; generated types
+- [ ] `.env.example`; README "how to run locally"
+- [ ] GitHub Actions CI: lint, typecheck, unit tests, DB tests
+- [ ] i18n strings file; base layout that works on tablet, desktop, phone
+
+### M1 — Auth, clinics, staff, audit
+- [ ] Sign up / sign in / sign out (Supabase Auth); MFA for owner and doctor
+- [ ] Create clinic; clinic switcher for users in several clinics
+- [ ] Invite staff with roles; accept invite
+- [ ] Doctor profile (PRC, PTR, S2, signature upload to private storage)
+- [ ] `is_clinic_member` / `has_clinic_role` SQL helpers + RLS pattern
+- [ ] `audit_log` table and server-side helper used by all later features
+- [ ] RLS tests: cross-clinic isolation, role restrictions
+
+### M2 — Patients and guardians
+- [ ] Patient registration form + Zod schema
+- [ ] Guardians, linking, sibling detection by mobile number
+- [ ] Reminder consent capture (who recorded it, when)
+- [ ] Patient search (child, guardian, mobile)
+- [ ] Patient page: summary header (age, allergies, guardians, siblings)
+- [ ] Pediatric age display function + tests
+
+### M3 — Appointments and queue
+- [ ] Doctor calendar (day/week), visit types
+- [ ] Book siblings together
+- [ ] Walk-ins; today's queue board with statuses
+- [ ] Doctor "next patient" view
+
+### M4 — Visits and vitals
+- [ ] Visit templates (well-child, sick, vaccine) + per-clinic editing
+- [ ] Visit note editor (tablet-friendly), vitals entry
+- [ ] ICD-10 search (from `reference-data/icd10/`)
+- [ ] Lock visit; addenda
+- [ ] Previous visits sidebar
+- [ ] Audit on view/create/update
+
+### M5 — Growth charts
+- [ ] Load WHO LMS tables from `reference-data/growth/` (blocked until data is added and signed off)
+- [ ] LMS z-score/percentile functions + tests against WHO reference values
+- [ ] Charts (weight-for-age, length/height-for-age, weight-for-length/height, BMI-for-age, head circumference) plotted from vitals
+- [ ] Print view for parents
+
+### M6 — Immunizations
+- [ ] Record doses (clinic, historical, given elsewhere)
+- [ ] Schedule definition JSON format + loader (blocked until schedules are added and signed off)
+- [ ] Forecaster function with extensive unit tests (on time, late, catch-up, missing history)
+- [ ] Due/overdue/upcoming panel on patient page
+- [ ] Printable vaccine record card
+
+### M7 — Prescriptions, certificates, documents
+- [ ] Prescription editor, favourites, dangerous-drug flag
+- [ ] Dose helper (only with signed-off rules) showing calculation steps
+- [ ] Prescription PDF with doctor header and signature
+- [ ] Certificate templates (med cert, fit-to-school, clearance) + PDF
+- [ ] Attachments upload (private bucket, signed URLs)
+
+### M8 — Billing, reminders, reports
+- [ ] Price list, charges, payments (cash, GCash, Maya, card, HMO with LOA no.)
+- [ ] Daily sales summary
+- [ ] Messaging interface + Semaphore implementation
+- [ ] `send-reminders` job (appointment, vaccine due, vaccine overdue), consent check, message log
+- [ ] Basic reports
+
+### M9 — Pilot readiness
+- [ ] Seed script with fake demo clinic
+- [ ] Onboarding flow for a new clinic (import patients from CSV)
+- [ ] Privacy notice, terms, Data Processing Agreement pages (text from legal adviser)
+- [ ] Security review: RLS audit, dependency audit, headers, rate limits
+- [ ] Staging → production deploy; backups verified
+- [ ] Pilot with advising pediatrician's clinic
+
+## Phase 2 — Parents and growth
+- [ ] Parent portal (magic link), released records only
+- [ ] Online booking + website embed
+- [ ] Vaccine inventory with lots and expiry alerts
+- [ ] Viber reminders
+- [ ] CSV exports, Filipino language
+- [ ] Subscription billing for clinics (PayMongo)
+
+## Phase 3 — Scale and compliance
+- [ ] Offline mode
+- [ ] Parent mobile app (Expo, Android + iOS)
+- [ ] PhilHealth EMR service provider certification (YAKAP, eClaims)
+- [ ] BIR electronic invoicing
+- [ ] Telemedicine
+- [ ] Multi-branch clinics
