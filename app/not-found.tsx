@@ -5,12 +5,12 @@ import { t } from "@/lib/i18n";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto flex max-w-xl flex-col items-start gap-4">
+    <main className="mx-auto flex max-w-xl flex-col items-start gap-4 p-6">
       <h1 className="text-2xl font-semibold tracking-tight">{t("notFound.title")}</h1>
       <p className="text-muted-foreground">{t("notFound.body")}</p>
       <Button asChild>
-        <Link href="/">{t("notFound.back")}</Link>
+        <Link href="/clinics">{t("notFound.back")}</Link>
       </Button>
-    </div>
+    </main>
   );
 }

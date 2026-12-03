@@ -19,13 +19,18 @@ Notes from M0:
 - Light theme only; the navigation shows later sections as "Coming soon".
 
 ### M1 — Auth, clinics, staff, audit
-- [ ] Sign up / sign in / sign out (Supabase Auth); MFA for owner and doctor
-- [ ] Create clinic; clinic switcher for users in several clinics
-- [ ] Invite staff with roles; accept invite
-- [ ] Doctor profile (PRC, PTR, S2, signature upload to private storage)
-- [ ] `is_clinic_member` / `has_clinic_role` SQL helpers + RLS pattern
-- [ ] `audit_log` table and server-side helper used by all later features
-- [ ] RLS tests: cross-clinic isolation, role restrictions
+- [x] Sign up / sign in / sign out (Supabase Auth); MFA for owner and doctor
+- [x] Create clinic; clinic switcher for users in several clinics
+- [x] Invite staff with roles; accept invite
+- [x] Doctor profile (PRC, PTR, S2, signature upload to private storage)
+- [x] `is_clinic_member` / `has_clinic_role` SQL helpers + RLS pattern
+- [x] `audit_log` table and server-side helper used by all later features
+- [x] RLS tests: cross-clinic isolation, role restrictions
+
+Notes from M1:
+- Invites produce a one-time link that the owner sends themselves (Viber, SMS, email). Automatic invite emails wait for the email provider decision (D6).
+- Two-step sign-in is enforced when an owner or doctor enters a clinic. Enforcing it inside the database as well is on the M9 security review list.
+- The audit log has no viewer screen yet; owners can read it through the database. A viewer comes with M8 reports.
 
 ### M2 — Patients and guardians
 - [ ] Patient registration form + Zod schema

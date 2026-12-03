@@ -2,7 +2,7 @@
 
 A clinic app for private pediatric clinics in the Philippines, centred on vaccines, growth and parents. Working name; see `docs/DECISIONS.md`.
 
-**Status:** M0 (project foundation) is done. There are no patient features yet. Use **fake patient data only** until the pilot is approved.
+**Status:** M1 is done: sign-in with two-step codes, clinics, staff invites and roles, doctor profiles and the audit log. There are no patient features yet. Use **fake patient data only** until the pilot is approved.
 
 ## Read first
 
@@ -22,8 +22,8 @@ You need Node.js 22 or newer, pnpm 10, and Docker Desktop (for the local Supabas
 
 ```bash
 pnpm install
-pnpm db:start                  # starts local Supabase and applies migrations; prints the API URL and keys
-cp .env.example .env.local     # then paste the API URL and publishable key into it
+pnpm db:start                  # starts local Supabase and applies migrations
+pnpm env:local                 # writes .env.local with the local API URL and publishable key
 pnpm dev                       # http://localhost:3000
 ```
 

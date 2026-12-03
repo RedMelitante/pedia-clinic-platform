@@ -36,6 +36,15 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D11 — Toolchain versions.** Use the versions the official scaffolding tools install; upgrade TypeScript majors only once Next.js supports them.
 - **D12 — Working name.** `pedia-clinic-platform` / "Pedia Clinic" until the owner picks the product name and domain.
 
+## Decided during M1 (2026-12-03)
+
+- **D13 — Build order.** The owner approved building M1 to M9 straight through, one pull request per milestone, without a separate plan approval for each. Screens are built fully now; a visual redesign may follow, so UI components stay separate from data and logic.
+- **D14 — Staff invites.** The owner creates an invite for an email address and gets a one-time link (valid 7 days) to send by any channel. Only the hash of the token is stored, and only the invited email can accept. Automatic invite emails come after D6.
+- **D15 — Two-step sign-in.** Authenticator-app codes (TOTP). Required for owners and doctors each time they enter a clinic; optional for secretaries. Enforced in the app now; database-level enforcement is reviewed in M9.
+- **D16 — Idle sign-out.** 30 minutes idle, 12 hours maximum, set in Supabase Auth session settings. On hosted Supabase this setting needs a paid plan, which production needs anyway for backups.
+- **D17 — Audit log readers.** Any clinic member writes audit rows (as themselves only); only owners read them. Rows cannot be changed or deleted by anyone, including privileged database roles.
+- **D18 — Signature images.** Stored in a private bucket under the doctor's own folder; only the doctor can read or replace them, through short-lived signed links.
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |
