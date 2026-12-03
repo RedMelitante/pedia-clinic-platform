@@ -12,6 +12,7 @@ Before starting any task, read:
 - `docs/ROADMAP.md` — milestones and the current task
 - `docs/CLINICAL_DATA.md` — rules for medical reference data
 - `docs/DECISIONS.md` — decisions made on open questions, and what still needs sign-off
+- `docs/SECURITY_REVIEW.md` and `docs/DEPLOY.md` — open security items and the go-live checklist
 
 ## Stack (do not change without asking)
 - **Next.js** (latest stable, App Router) + **TypeScript** in strict mode
@@ -52,6 +53,7 @@ Before starting any task, read:
 - `pnpm db:migrate` — rebuild the local database from migrations (`supabase db reset`)
 - `pnpm db:types` — regenerate `lib/db/types.ts`
 - `pnpm db:test` — run RLS/database tests (`supabase test db`)
+- `pnpm db:seed` — fill the local database with a fake demo clinic
 
 ## Conventions set in M0
 - Logging only through `lib/log.ts` (IDs and machine codes; free text is redacted). `console.*` is a lint error.
@@ -95,3 +97,8 @@ Before starting any task, read:
 - Files under `lib/messaging/` and `lib/reminders/`, and `lib/clinical/immunization.ts`, are also loaded by the Edge Function: relative imports with a `.ts` ending only, no `@/` alias, no Node modules.
 - The reminder job reads candidates only through `reminder_appointment_candidates` and `reminder_vaccine_candidates`, which enforce consent. Do not query guardians directly from the job.
 - When a page shows the same form several times, give each `Field`, `SelectField` and `TextAreaField` its own `id`.
+
+## Conventions set in M9
+- Owners and doctors must have passed two-step sign-in for any RLS helper to count them as members. Database tests sign in with `'aal', 'aal2'` in the fake token; use `tests.login_password_only()` to prove a first-step session is locked out.
+- Scripts under `scripts/` sign in as an ordinary user. They never use the service-role key and refuse non-local databases.
+- Legal text, like clinical content, is never drafted here: pages stay marked as placeholders until the adviser's text arrives.

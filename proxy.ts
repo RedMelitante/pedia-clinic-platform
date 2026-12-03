@@ -40,6 +40,8 @@ export async function proxy(request: NextRequest) {
 
   const { pathname, search } = request.nextUrl;
   const isPublic = PUBLIC_PATHS.some((path) => pathname === path);
+  // Legal pages are open to everyone, signed in or not.
+  if (pathname.startsWith("/legal/")) return response;
 
   if (!signedIn && !isPublic) {
     const target = request.nextUrl.clone();

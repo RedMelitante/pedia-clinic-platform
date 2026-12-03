@@ -59,6 +59,14 @@ export default async function SettingsPage({
           <Button asChild variant="outline">
             <Link href={`/c/${clinicId}/settings/reminders`}>{t("reminders.link")}</Link>
           </Button>
+          <Button asChild variant="outline">
+            <Link href={`/c/${clinicId}/settings/import`}>{t("import.link")}</Link>
+          </Button>
+          {isOwner ? (
+            <Button asChild variant="outline">
+              <Link href={`/c/${clinicId}/settings/audit`}>{t("audit.link")}</Link>
+            </Button>
+          ) : null}
         </div>
       </PageHeader>
 

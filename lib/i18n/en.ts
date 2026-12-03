@@ -746,6 +746,66 @@ export const en = {
       "This period has more records than the report can show. Choose a shorter period.",
     backToReports: "Back to reports",
   },
+  import: {
+    title: "Import patients",
+    link: "Import patients",
+    intro:
+      "Bring in your existing patient list from Excel or Google Sheets. Save the sheet as a CSV file first.",
+    columns: "The first row must have these column names: {list}.",
+    rules:
+      "Dates look like 2024-01-31. Sex is male or female. Up to 500 children per file. A child already on file (same name and date of birth) is skipped. If any row has a mistake, nothing is imported, so you can fix the file and try again.",
+    consentNote:
+      "Reminder consent is not imported. Record it with each guardian in person.",
+    file: "CSV file",
+    submit: "Check and import",
+    done: "Import finished.",
+    doneDetail: "Imported: {imported}. Already on file and skipped: {skipped}.",
+    problemLine: "Line {line}, {column}: {message}",
+    moreProblems: "…and {count} more.",
+    readOnly: "Only a doctor or secretary can import patients.",
+    errors: {
+      header:
+        "The first row does not have the column names needed. Check the list above.",
+      empty: "The file has column names but no children.",
+      tooManyRows: "The file has more than 500 children. Split it into smaller files.",
+      tooLarge: "The file is too large. Use a file under 1 MB.",
+      sex: "Use male or female.",
+      date: "Use a date like 2024-01-31.",
+      dobFuture: "The date of birth is in the future.",
+      duplicate: "This child appears more than once in the file.",
+      notImported: "Nothing was imported. Fix these lines and try again:",
+      failed: "The import could not be saved. Nothing was imported.",
+    },
+  },
+  audit: {
+    title: "Activity log",
+    link: "Activity log",
+    intro:
+      "Who opened, changed or printed records in this clinic. Entries cannot be edited or removed. The latest {count} are shown.",
+    none: "No activity yet.",
+    ownersOnly: "Only an owner can see the activity log.",
+    actions: {
+      create: "Added",
+      update: "Changed",
+      delete: "Removed",
+      view: "Opened",
+      print: "Printed",
+      export: "Exported",
+    },
+    filter: "Show",
+    all: "Everything",
+    unknownUser: "Former staff member",
+    line: "{action} · {entity}",
+  },
+  legal: {
+    privacy: "Privacy notice",
+    terms: "Terms of use",
+    dpa: "Data Processing Agreement",
+    placeholderTitle: "Not yet written",
+    placeholder:
+      "This page is a placeholder. The final text must come from the clinic platform's legal adviser before any real patient data is entered. Do not use this system with real patients until this page has been replaced.",
+    back: "Back to sign in",
+  },
 } as const;
 
 export type Dictionary = typeof en;
