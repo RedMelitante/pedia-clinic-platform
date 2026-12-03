@@ -99,15 +99,25 @@ export default async function PatientPage({
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
       <PatientSummary patient={patient} allergies={allergies} />
 
-      {canEdit ? (
-        <div>
+      <div className="flex flex-wrap gap-2">
+        <Button asChild>
+          <Link href={`/c/${clinicId}/queue/new?patientId=${patientId}`}>
+            {t("queue.addPatient")}
+          </Link>
+        </Button>
+        <Button asChild variant="outline">
+          <Link href={`/c/${clinicId}/appointments/new?patientId=${patientId}`}>
+            {t("appointments.book")}
+          </Link>
+        </Button>
+        {canEdit ? (
           <Button asChild variant="outline">
             <Link href={`/c/${clinicId}/patients/${patientId}/edit`}>
               {t("patients.edit")}
             </Link>
           </Button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

@@ -4,6 +4,73 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      appointments: {
+        Row: {
+          booking_group_id: string | null;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          doctor_id: string;
+          ends_at: string;
+          id: string;
+          notes: string | null;
+          patient_id: string;
+          starts_at: string;
+          status: Database["public"]["Enums"]["appointment_status"];
+          updated_at: string;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        ComputedFields: never;
+        Insert: {
+          booking_group_id?: string | null;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          doctor_id: string;
+          ends_at: string;
+          id?: string;
+          notes?: string | null;
+          patient_id: string;
+          starts_at: string;
+          status?: Database["public"]["Enums"]["appointment_status"];
+          updated_at?: string;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        Update: {
+          booking_group_id?: string | null;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          doctor_id?: string;
+          ends_at?: string;
+          id?: string;
+          notes?: string | null;
+          patient_id?: string;
+          starts_at?: string;
+          status?: Database["public"]["Enums"]["appointment_status"];
+          updated_at?: string;
+          visit_type?: Database["public"]["Enums"]["visit_type"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "appointments_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "appointments_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
       audit_log: {
         Row: {
           action: string;
@@ -422,6 +489,83 @@ export type Database = {
           },
         ];
       };
+      queue_entries: {
+        Row: {
+          appointment_id: string | null;
+          arrived_at: string;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          doctor_id: string | null;
+          finished_at: string | null;
+          id: string;
+          patient_id: string;
+          position: number;
+          queue_date: string;
+          started_at: string | null;
+          status: Database["public"]["Enums"]["queue_status"];
+          updated_at: string;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        ComputedFields: never;
+        Insert: {
+          appointment_id?: string | null;
+          arrived_at?: string;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          doctor_id?: string | null;
+          finished_at?: string | null;
+          id?: string;
+          patient_id: string;
+          position: number;
+          queue_date: string;
+          started_at?: string | null;
+          status?: Database["public"]["Enums"]["queue_status"];
+          updated_at?: string;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        Update: {
+          appointment_id?: string | null;
+          arrived_at?: string;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          doctor_id?: string | null;
+          finished_at?: string | null;
+          id?: string;
+          patient_id?: string;
+          position?: number;
+          queue_date?: string;
+          started_at?: string | null;
+          status?: Database["public"]["Enums"]["queue_status"];
+          updated_at?: string;
+          visit_type?: Database["public"]["Enums"]["visit_type"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "queue_entries_appointment_id_clinic_id_fkey";
+            columns: ["appointment_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "appointments";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "queue_entries_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "queue_entries_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -429,6 +573,28 @@ export type Database = {
     Functions: {
       accept_invite: {
         Args: { p_display_name: string; p_token: string };
+        Returns: string;
+      };
+      add_to_queue: {
+        Args: {
+          p_appointment_id?: string;
+          p_clinic_id: string;
+          p_doctor_id?: string;
+          p_patient_id: string;
+          p_visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        Returns: string;
+      };
+      book_appointments: {
+        Args: {
+          p_clinic_id: string;
+          p_doctor_id: string;
+          p_duration_minutes: number;
+          p_notes?: string;
+          p_patient_ids: string[];
+          p_starts_at: string;
+          p_visit_type: Database["public"]["Enums"]["visit_type"];
+        };
         Returns: string;
       };
       create_clinic: {
@@ -517,9 +683,12 @@ export type Database = {
       shares_clinic_with: { Args: { p_user_id: string }; Returns: boolean };
     };
     Enums: {
+      appointment_status: "booked" | "arrived" | "completed" | "cancelled" | "no_show";
       clinic_role: "owner" | "doctor" | "secretary";
       member_status: "invited" | "active" | "removed";
+      queue_status: "waiting" | "with_doctor" | "billing" | "finished" | "cancelled";
       sex: "male" | "female";
+      visit_type: "well_child" | "sick" | "vaccine_only" | "follow_up";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -633,9 +802,12 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      appointment_status: ["booked", "arrived", "completed", "cancelled", "no_show"],
       clinic_role: ["owner", "doctor", "secretary"],
       member_status: ["invited", "active", "removed"],
+      queue_status: ["waiting", "with_doctor", "billing", "finished", "cancelled"],
       sex: ["male", "female"],
+      visit_type: ["well_child", "sick", "vaccine_only", "follow_up"],
     },
   },
 } as const;

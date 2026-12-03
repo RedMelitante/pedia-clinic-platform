@@ -19,6 +19,10 @@ export function requiresMfa(roles: readonly ClinicRole[]): boolean {
  * the same rules with RLS; these helpers only decide what the UI offers.
  */
 export const can = {
+  /** Booking and the queue are front-desk work: every active member may do it. */
+  manageSchedule: (roles: readonly ClinicRole[]) =>
+    hasAnyRole(roles, ["owner", "doctor", "secretary"]),
+  seePatients: (roles: readonly ClinicRole[]) => hasAnyRole(roles, ["doctor"]),
   manageClinic: (roles: readonly ClinicRole[]) => hasAnyRole(roles, ["owner"]),
   recordVitals: (roles: readonly ClinicRole[]) =>
     hasAnyRole(roles, ["doctor", "secretary"]),

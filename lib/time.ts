@@ -78,3 +78,76 @@ export function formatPlainDate(isoDate: string): string {
   }
   return plainDateFormat.format(date);
 }
+
+const timeFormat = new Intl.DateTimeFormat(LOCALE, {
+  timeZone: CLINIC_TIME_ZONE,
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
+const weekdayFormat = new Intl.DateTimeFormat(LOCALE, {
+  timeZone: "UTC",
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+});
+
+/** Manila has no daylight saving time: it is always UTC+8. */
+const MANILA_OFFSET = "+08:00";
+
+export function isIsoDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+/** A UTC timestamp shown as Manila clock time, e.g. "9:30 AM". */
+export function formatManilaTime(value: Date | string): string {
+  return timeFormat.format(toDate(value));
+}
+
+/** A Manila calendar date and clock time (`YYYY-MM-DD`, `HH:MM`) as a UTC instant. */
+export function manilaDateTimeToUtc(isoDate: string, time: string): Date {
+  if (!isIsoDate(isoDate) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) {
+    throw new RangeError("Expected YYYY-MM-DD and HH:MM");
+  }
+  return new Date(`${isoDate}T${time}:00${MANILA_OFFSET}`);
+}
+
+/** Add days to a `YYYY-MM-DD` calendar date. */
+export function addDays(isoDate: string, days: number): string {
+  if (!isIsoDate(isoDate)) throw new RangeError("Expected a YYYY-MM-DD date");
+  const date = new Date(`${isoDate}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+/** UTC start (inclusive) and end (exclusive) of one or more Manila calendar days. */
+export function manilaDayRangeUtc(
+  isoDate: string,
+  days = 1,
+): { start: string; end: string } {
+  return {
+    start: manilaDateTimeToUtc(isoDate, "00:00").toISOString(),
+    end: manilaDateTimeToUtc(addDays(isoDate, days), "00:00").toISOString(),
+  };
+}
+
+/** The Monday of the week that holds a `YYYY-MM-DD` date. */
+export function startOfWeek(isoDate: string): string {
+  if (!isIsoDate(isoDate)) throw new RangeError("Expected a YYYY-MM-DD date");
+  const weekday = new Date(`${isoDate}T00:00:00Z`).getUTCDay();
+  return addDays(isoDate, -((weekday + 6) % 7));
+}
+
+/** A `YYYY-MM-DD` calendar date with its weekday, e.g. "Thu, Dec 3". */
+export function formatWeekday(isoDate: string): string {
+  if (!isIsoDate(isoDate)) throw new RangeError("Expected a YYYY-MM-DD date");
+  return weekdayFormat.format(new Date(`${isoDate}T00:00:00Z`));
+}
+
+/** Whole minutes from a UTC timestamp until now (never negative). */
+export function minutesSince(value: Date | string, now: Date = new Date()): number {
+  return Math.max(0, Math.floor((now.getTime() - toDate(value).getTime()) / 60_000));
+}
