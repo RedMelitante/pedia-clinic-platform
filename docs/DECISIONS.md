@@ -98,6 +98,16 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D52 — Dose helper.** Works only from signed-off rules in `reference-data/dosing/`. It shows the rule, the weight, the multiplication and any maximum applied, and never fills the dose field by itself. It refuses when the weight is missing, the child is below the rule's minimum age, or the number of doses a day is not in the rule. **NEEDS SIGN-OFF (pediatrician)** on the rule format.
 - **D53 — Attachments.** Doctors and secretaries upload PDF, PNG or JPEG files up to 10 MB into a private bucket, in a folder per clinic and patient. Files open through a link that lasts one minute, after a membership check, and each opening is audited. Only doctors take a document off the chart; the file is kept (soft delete).
 
+## Decided during M8 (2026-12-03)
+
+- **D54 — Who handles money.** Any active member (owner, doctor, secretary) records charges and payments, because in small clinics the doctor often collects. Only the owner edits the price list and reminder settings; the owner and secretaries keep the HMO list. Activity and revenue reports are for owners and doctors; the daily sales summary is open to all staff for end-of-day closing.
+- **D55 — Money records are never edited.** A charge or payment can only be voided with a reason (who and when are stamped by the database). Prices and HMO names are copied onto each entry, so later changes to the lists never alter old bills. Amounts are whole centavos.
+- **D56 — One running bill per child.** Charges and payments belong to the child and a clinic day; they also link to the open visit when there is one. Balance = charges minus payments. An HMO payment must name an HMO from the clinic's list and carry the LOA number.
+- **D57 — Reminders are off by default and consent is checked in the database.** A clinic owner switches each reminder on. The job can only read guardians who have recorded consent and a mobile number, through two database functions that staff cannot call. Messages go out between 8:00 am and 6:59 pm Manila time, at most once per event and guardian, and each one is logged before it is sent.
+- **D58 — Reminder wording.** Built-in texts in `lib/reminders/plan.ts` use the child's first name, the clinic name and phone, and the appointment date and time. They never name a vaccine or illness. No opt-out keyword is offered yet because replies are not processed; a guardian opts out by telling the clinic, which switches consent off. **NEEDS SIGN-OFF (lawyer / privacy adviser)** on the wording and the consent basis.
+- **D59 — Vaccine reminder timing.** "Due soon": a dose is recommended within the next N days (default 7). "Overdue": the forecaster marks a dose overdue and N days (default 7) have passed since its recommended date. One message per child, guardian and due date, however many vaccines fall on that date. **NEEDS SIGN-OFF (pediatrician)** together with the schedules.
+- **D60 — SMS provider.** Semaphore behind `MessagingProvider` (`lib/messaging/`). The API key lives only in the reminder job's secrets. The job is a Supabase Edge Function and is the only code that uses the service-role key.
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |
@@ -110,3 +120,5 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 | Whether unverified historical doses count in the forecast | Pediatrician — **NEEDS SIGN-OFF** | M6 |
 | Consent to process a minor's health record (beyond SMS consent), privacy notice, Data Processing Agreement, NPC registration, breach notification rules | Lawyer / privacy adviser — **NEEDS SIGN-OFF** | M9, before any real patient data |
 | Dangerous-drug prescription handling and S2 rules | Lawyer / pediatrician — **NEEDS SIGN-OFF** | M7 |
+| Semaphore account, sender name and API key for reminders | Owner | M9 |
+| Reminder wording and consent basis for SMS | Lawyer / privacy adviser — **NEEDS SIGN-OFF** | M9 |

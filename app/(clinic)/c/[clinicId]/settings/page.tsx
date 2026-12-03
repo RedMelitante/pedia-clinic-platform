@@ -47,9 +47,19 @@ export default async function SettingsPage({
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
       <PageHeader title={t("settings.title")}>
-        <Button asChild variant="outline">
-          <Link href={`/c/${clinicId}/settings/templates`}>{t("templates.link")}</Link>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline">
+            <Link href={`/c/${clinicId}/settings/templates`}>{t("templates.link")}</Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={`/c/${clinicId}/settings/billing`}>
+              {t("billing.pricesLink")}
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={`/c/${clinicId}/settings/reminders`}>{t("reminders.link")}</Link>
+          </Button>
+        </div>
       </PageHeader>
 
       <Card>

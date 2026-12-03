@@ -115,11 +115,21 @@ Notes from M7:
 - Only the signing doctor sees their signature image on screen; when someone else prints, the doctor signs by hand.
 
 ### M8 — Billing, reminders, reports
-- [ ] Price list, charges, payments (cash, GCash, Maya, card, HMO with LOA no.)
-- [ ] Daily sales summary
-- [ ] Messaging interface + Semaphore implementation
-- [ ] `send-reminders` job (appointment, vaccine due, vaccine overdue), consent check, message log
-- [ ] Basic reports
+- [x] Price list, charges, payments (cash, GCash, Maya, card, HMO with LOA no.)
+- [x] Daily sales summary
+- [x] Messaging interface + Semaphore implementation
+- [x] `send-reminders` job (appointment, vaccine due, vaccine overdue), consent check, message log — built; **not yet run against a live Supabase project or a real SMS account**
+- [x] Basic reports
+
+Notes from M8:
+- **Nothing is sent yet.** The reminder job needs the owner's Semaphore account and the hosted Supabase project (M9). Steps are in `supabase/functions/send-reminders/README.md`. The job could not be run in the build environment, so it must be tested on staging first.
+- **Vaccine reminders stay off** until a pediatrician signs off a schedule, even if a clinic switches them on (`supabase/functions/send-reminders/schedules.ts`).
+- Reminder wording never names a vaccine or illness, because phones are often shared. The wording and the consent basis need the lawyer's review before the pilot (D58).
+- Billing is an internal record, not a BIR invoice. Charges and payments cannot be edited or deleted, only voided with a reason.
+- There is one running bill per child (all charges and payments), not a separate bill per visit. No discounts (senior/PWD do not apply to children, but sibling or staff discounts might be wanted) and no printed receipt yet.
+- The "Billing" step on the queue board does not link straight to the bill yet; staff open it from the patient page.
+- Reports count visits, patients seen, clinic doses and money for a chosen period, up to one year and 5,000 rows per list. CSV export is phase 2.
+- The audit log viewer promised for M8 is not built; it moves to the M9 security work.
 
 ### M9 — Pilot readiness
 - [ ] Seed script with fake demo clinic

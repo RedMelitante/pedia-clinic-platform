@@ -14,9 +14,11 @@ import { VitalsList } from "@/components/vitals-list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { recordAudit } from "@/lib/audit";
+import { summarize } from "@/lib/billing";
 import { CERTIFICATE_TYPES } from "@/lib/certificates";
 import { requireClinic } from "@/lib/auth";
 import { t } from "@/lib/i18n";
+import { formatPesos } from "@/lib/money";
 import { ageToday, fullName } from "@/lib/patients";
 import { formatPhMobile } from "@/lib/phone";
 import { forecast } from "@/lib/clinical/immunization";
@@ -142,6 +144,28 @@ export default async function PatientPage({
       .order("issued_at", { ascending: false })
       .limit(30),
   ]);
+  const [{ data: charges }, { data: payments }, { data: messages }] = await Promise.all([
+    supabase
+      .from("charges")
+      .select("amount_centavos, deleted_at")
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .limit(1000),
+    supabase
+      .from("payments")
+      .select("amount_centavos, method, deleted_at")
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .limit(1000),
+    supabase
+      .from("message_log")
+      .select("id, kind, status, to_number, created_at")
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .order("created_at", { ascending: false })
+      .limit(20),
+  ]);
+  const bill = summarize(charges ?? [], payments ?? []);
   const doseForecast = forecast(
     patient,
     (doses ?? []).map((dose) => ({
@@ -467,6 +491,62 @@ export default async function PatientPage({
                 </ActionForm>
               </div>
             ) : null}
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card data-testid="billing-card">
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("billing.title")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-wrap items-center justify-between gap-3">
+            <p className={bill.balance > 0 ? "font-semibold text-destructive" : ""}>
+              {t("billing.summaryLine", {
+                charged: formatPesos(bill.charged),
+                paid: formatPesos(bill.paid),
+                balance: formatPesos(bill.balance),
+              })}
+            </p>
+            <Button asChild variant="outline">
+              <Link href={`/c/${clinicId}/patients/${patientId}/billing`}>
+                {t("billing.link")}
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card data-testid="message-card">
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("reminders.messagesTitle")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            {(messages ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t("reminders.noMessages")}</p>
+            ) : (
+              <ul className="flex flex-col divide-y">
+                {(messages ?? []).map((message) => (
+                  <li key={message.id} className="py-2 text-sm">
+                    <p>
+                      {t("reminders.messageLine", {
+                        date: formatManilaDate(message.created_at),
+                        kind: t(`reminders.kinds.${message.kind}`),
+                        status: t(`reminders.status.${message.status}`),
+                      })}
+                    </p>
+                    <p className="text-muted-foreground">
+                      {t("reminders.toNumber", {
+                        number: formatPhMobile(message.to_number),
+                      })}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </CardContent>
         </Card>
       </div>
