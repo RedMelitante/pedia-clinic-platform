@@ -6,12 +6,17 @@ Definition of done for every item: tests written and passing, `pnpm lint && pnpm
 ## Phase 1 — Clinic app MVP
 
 ### M0 — Project foundation
-- [ ] Next.js + TypeScript strict + Tailwind + shadcn/ui, pnpm
-- [ ] ESLint, Prettier, Vitest, Playwright set up; `pnpm` scripts from CLAUDE.md
-- [ ] Supabase CLI local setup; first migration; generated types
-- [ ] `.env.example`; README "how to run locally"
-- [ ] GitHub Actions CI: lint, typecheck, unit tests, DB tests
-- [ ] i18n strings file; base layout that works on tablet, desktop, phone
+- [x] Next.js + TypeScript strict + Tailwind + shadcn/ui, pnpm
+- [x] ESLint, Prettier, Vitest, Playwright set up; `pnpm` scripts from CLAUDE.md
+- [x] Supabase CLI local setup; first migration; generated types
+- [x] `.env.example`; README "how to run locally"
+- [x] GitHub Actions CI: lint, typecheck, unit tests, DB tests
+- [x] i18n strings file; base layout that works on tablet, desktop, phone
+
+Notes from M0:
+- End-to-end tests run on Chromium with tablet, desktop and phone viewports; real Safari/WebKit runs can be added before the pilot.
+- The first migration holds shared helpers only; the first tables arrive in M1.
+- Light theme only; the navigation shows later sections as "Coming soon".
 
 ### M1 — Auth, clinics, staff, audit
 - [ ] Sign up / sign in / sign out (Supabase Auth); MFA for owner and doctor
