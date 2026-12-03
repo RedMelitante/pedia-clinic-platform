@@ -103,14 +103,14 @@ select throws_ok(
      values ((select id from ids where key = 'clinic_a'), (select id from ids where key = 'child_1'), 'Sample vaccine A', current_date, 'clinic_stock', false) $$,
   '42501', null, 'a secretary cannot record a dose given in the clinic');
 select tests.logout();
-select is((select verified_at from public.immunizations), null,
+select is((select verified_at from public.immunizations where clinic_id = (select id from ids where key = 'clinic_a')), null,
   'a secretary''s entry is unverified even if the client claims otherwise');
-select is((select verified_by from public.immunizations), null, 'and has no verifier');
+select is((select verified_by from public.immunizations where clinic_id = (select id from ids where key = 'clinic_a')), null, 'and has no verifier');
 
 select tests.login('secretary.a@example.test');
 update public.immunizations set verified_at = now();
 select tests.logout();
-select is((select verified_at from public.immunizations), null, 'a secretary cannot verify a dose');
+select is((select verified_at from public.immunizations where clinic_id = (select id from ids where key = 'clinic_a')), null, 'a secretary cannot verify a dose');
 
 select tests.login('owner.a@example.test');
 select throws_ok(

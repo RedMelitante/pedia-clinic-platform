@@ -216,7 +216,8 @@ update public.queue_entries set status = 'cancelled';
 select tests.logout();
 select is((select count(*) from public.appointments where notes = 'hacked'), 0::bigint,
   'Clinic B''s update of Clinic A''s appointments changed nothing');
-select is((select count(*) from public.queue_entries where status = 'cancelled'), 0::bigint,
+select is((select count(*) from public.queue_entries
+  where status = 'cancelled' and clinic_id = (select id from ids where key = 'clinic_a')), 0::bigint,
   'Clinic B''s update of Clinic A''s queue changed nothing');
 
 select * from finish();
