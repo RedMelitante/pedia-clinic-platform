@@ -29,7 +29,7 @@ export function AppShell({
 
   return (
     <div className="flex min-h-dvh flex-col lg:flex-row">
-      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-card px-2 lg:hidden">
+      <header className="sticky top-0 z-40 flex h-14 items-center gap-2 border-b bg-card px-2 lg:hidden print:hidden">
         <MobileNav clinicId={clinicId} clinicName={clinicName} />
         <span className="min-w-0 flex-1 truncate text-base font-semibold">
           {clinicName}
@@ -37,7 +37,7 @@ export function AppShell({
         {menu}
       </header>
 
-      <aside className="hidden w-64 shrink-0 border-r bg-card lg:block">
+      <aside className="hidden w-64 shrink-0 border-r bg-card lg:block print:hidden">
         <div className="sticky top-0 flex flex-col gap-4 p-4">
           <div className="flex items-center gap-2">
             <span className="min-w-0 flex-1 truncate px-3 text-lg font-semibold">
