@@ -16,8 +16,10 @@ import { requireClinic } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 import { ageToday, fullName } from "@/lib/patients";
 import { formatPhMobile } from "@/lib/phone";
+import { forecast } from "@/lib/clinical/immunization";
+import { loadSchedules } from "@/lib/clinical/immunization-data";
 import { can } from "@/lib/roles";
-import { formatManilaDate } from "@/lib/time";
+import { formatManilaDate, manilaIsoDate } from "@/lib/time";
 import { VISIT_TYPES } from "@/lib/validation/appointment";
 import { uuidSchema } from "@/lib/validation/common";
 import { VITALS_COLUMNS } from "@/lib/vitals";
@@ -110,6 +112,29 @@ export default async function PatientPage({
       .order("measured_at", { ascending: false })
       .limit(5),
   ]);
+  const [{ data: doses }, scheduleData] = await Promise.all([
+    supabase
+      .from("immunizations")
+      .select("id, vaccine_code, given_on, verified_at")
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .is("deleted_at", null),
+    loadSchedules(),
+  ]);
+  const doseForecast = forecast(
+    patient,
+    (doses ?? []).map((dose) => ({
+      id: dose.id,
+      vaccineCode: dose.vaccine_code,
+      givenOn: dose.given_on,
+      verified: dose.verified_at !== null,
+    })),
+    scheduleData.schedules,
+    manilaIsoDate(new Date()),
+  );
+  const unverifiedDoses = (doses ?? []).filter(
+    (dose) => dose.verified_at === null,
+  ).length;
   const isDoctor = can.writeClinicalNotes(member.roles);
   const canVitals = can.recordVitals(member.roles);
   const openVisit = (visits ?? []).find((visit) => visit.status === "open");
@@ -222,6 +247,48 @@ export default async function PatientPage({
           </CardContent>
         </Card>
       </div>
+
+      <Card data-testid="immunization-summary">
+        <CardHeader>
+          <CardTitle>
+            <h2>{t("immunizations.title")}</h2>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <div className="flex flex-col gap-1">
+            <p>
+              {t("immunizations.summaryCount", { count: (doses ?? []).length })}
+              {unverifiedDoses > 0 ? (
+                <span className="font-semibold text-destructive">
+                  {" "}
+                  · {t("immunizations.summaryUnverified", { count: unverifiedDoses })}
+                </span>
+              ) : null}
+            </p>
+            {scheduleData.schedules.length > 0 ? (
+              <p
+                className={
+                  doseForecast.overdue.length > 0 ? "font-semibold text-destructive" : ""
+                }
+              >
+                {t("immunizations.summaryDue", {
+                  overdue: doseForecast.overdue.length,
+                  due: doseForecast.due.length,
+                })}
+              </p>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                {t("immunizations.noSchedules")}
+              </p>
+            )}
+          </div>
+          <Button asChild variant="outline">
+            <Link href={`/c/${clinicId}/patients/${patientId}/immunizations`}>
+              {t("immunizations.link")}
+            </Link>
+          </Button>
+        </CardContent>
+      </Card>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
@@ -378,7 +445,7 @@ export default async function PatientPage({
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ActionForm action={addGuardian} submitLabel="patients.add">
+            <ActionForm resetOnSuccess action={addGuardian} submitLabel="patients.add">
               <input type="hidden" name="clinicId" value={clinicId} />
               <input type="hidden" name="patientId" value={patientId} />
               <GuardianFields clinicId={clinicId} />

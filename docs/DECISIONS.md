@@ -79,6 +79,15 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D39 — Reference lines shown.** z-scores −3, −2, 0, +2, +3, in grey, labelled. The app does not label any result as normal or abnormal.
 - **D40 — Weight-for-length or -height.** The chart uses length if the latest measurement has a length, otherwise height.
 
+## Decided during M6 (2026-12-03)
+
+- **D41 — Verification is set by the server.** A doctor's own entry is verified by that doctor. A secretary's baby-book entry is unverified until a doctor taps "Confirm dose". The client cannot set these fields (database trigger).
+- **D42 — Clinic doses are recorded on the day.** A dose given in the clinic must be dated today (Manila) and joins the child's open visit, so it locks with the visit. Anything earlier is a past dose ("from records").
+- **D43 — Vaccine names without a schedule.** Until a schedule is signed off, staff type the vaccine name as written on the vial or baby book. Once schedules exist, the vaccine is picked from the schedule and its code is stored; a code is accepted only if it is in a signed-off schedule.
+- **D44 — Forecast rules.** Defined in `reference-data/immunization/README.md`: date-order matching, minimum age, minimum interval, catch-up by minimum interval, maximum age, and an `overdueGraceDays` value chosen by the pediatrician in the schedule file. Early doses do not count and are flagged; there is no grace period for early doses. **NEEDS SIGN-OFF (pediatrician)** on these rules and on how to express product-specific and risk-group rules.
+- **D45 — Unverified doses in the forecast.** Counted, with a clear notice that the forecast relies on unconfirmed history (the default from D1). **NEEDS SIGN-OFF (pediatrician).**
+- **D46 — Forms keep what was typed.** After a validation error every form keeps its values. "Add another" forms clear after a successful save.
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |

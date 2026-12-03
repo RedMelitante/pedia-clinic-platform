@@ -1,6 +1,14 @@
 "use client";
 
-import { createContext, useActionState, useContext, type ReactNode } from "react";
+import {
+  createContext,
+  useActionState,
+  useContext,
+  useEffect,
+  useRef,
+  useTransition,
+  type ReactNode,
+} from "react";
 
 import { Button } from "@/components/ui/button";
 import { t, type StringKey } from "@/lib/i18n";
@@ -20,11 +28,14 @@ type Props = {
   children: ReactNode;
   submitVariant?: "default" | "outline" | "destructive" | "secondary";
   className?: string;
+  /** Clear the form after a successful save (for "add another" forms). */
+  resetOnSuccess?: boolean;
 };
 
 /**
  * A form bound to a server action. Shows the action's error or success
- * message and disables the button while it runs.
+ * message and disables the button while it runs. What the user typed is kept
+ * when the action reports an error, so nothing has to be entered twice.
  */
 export function ActionForm({
   action,
@@ -32,12 +43,38 @@ export function ActionForm({
   children,
   submitVariant = "default",
   className = "flex flex-col gap-4",
+  resetOnSuccess = false,
 }: Props) {
-  const [state, formAction, pending] = useActionState(action, emptyFormState);
+  const [state, formAction, actionPending] = useActionState(action, emptyFormState);
+  const [transitionPending, startTransition] = useTransition();
+  const pending = actionPending || transitionPending;
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (
+      resetOnSuccess &&
+      state !== emptyFormState &&
+      !state.error &&
+      !state.fieldErrors
+    ) {
+      formRef.current?.reset();
+    }
+  }, [resetOnSuccess, state]);
 
   return (
     <FormStateContext.Provider value={state}>
-      <form action={formAction} className={className} noValidate>
+      <form
+        ref={formRef}
+        action={formAction}
+        // Submitting by hand stops React from clearing the fields afterwards.
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          startTransition(() => formAction(data));
+        }}
+        className={className}
+        noValidate
+      >
         {children}
         {state.error ? (
           <p role="alert" className="text-sm font-medium text-destructive">

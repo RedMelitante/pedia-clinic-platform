@@ -258,7 +258,11 @@ export default async function VisitPage({
               )}
               {canWrite ? (
                 <>
-                  <ActionForm action={addDiagnosis} submitLabel="visits.addDiagnosis">
+                  <ActionForm
+                    resetOnSuccess
+                    action={addDiagnosis}
+                    submitLabel="visits.addDiagnosis"
+                  >
                     <input type="hidden" name="clinicId" value={clinicId} />
                     <input type="hidden" name="visitId" value={visitId} />
                     <Field
@@ -355,7 +359,11 @@ export default async function VisitPage({
                   </ul>
                 )}
                 {isDoctor ? (
-                  <ActionForm action={addAddendum} submitLabel="visits.addAddendum">
+                  <ActionForm
+                    resetOnSuccess
+                    action={addAddendum}
+                    submitLabel="visits.addAddendum"
+                  >
                     <input type="hidden" name="clinicId" value={clinicId} />
                     <input type="hidden" name="visitId" value={visitId} />
                     <TextAreaField
