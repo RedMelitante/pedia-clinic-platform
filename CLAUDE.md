@@ -45,10 +45,18 @@ Before starting any task, read:
 - Prefer boring, well-known libraries over clever ones. Ask before adding a new dependency.
 
 ## Commands
-(Fill these in as they are created in M0.)
 - `pnpm dev` — run the app locally
-- `pnpm lint` / `pnpm typecheck` / `pnpm test` / `pnpm test:e2e`
-- `pnpm db:start` — local Supabase (`supabase start`)
-- `pnpm db:migrate` — apply migrations locally (`supabase db reset` / `supabase migration up`)
-- `pnpm db:types` — regenerate database types
-- `pnpm db:test` — run RLS/database tests
+- `pnpm build` / `pnpm start` — production build and server
+- `pnpm lint` (ESLint + Prettier check) / `pnpm format` / `pnpm typecheck` / `pnpm test` / `pnpm test:e2e`
+- `pnpm db:start` / `pnpm db:stop` — local Supabase (`supabase start` / `supabase stop`)
+- `pnpm db:migrate` — rebuild the local database from migrations (`supabase db reset`)
+- `pnpm db:types` — regenerate `lib/db/types.ts`
+- `pnpm db:test` — run RLS/database tests (`supabase test db`)
+
+## Conventions set in M0
+- Logging only through `lib/log.ts` (IDs and machine codes; free text is redacted). `console.*` is a lint error.
+- User-facing strings only in `lib/i18n/en.ts`, read with `t("section.key")`.
+- Dates and times only through `lib/time.ts`.
+- Supabase clients only from `lib/db/client.ts` (browser) and `lib/db/server.ts` (server).
+- New tables must pass `supabase/tests/000_rls_guard.test.sql` and ship their own cross-clinic isolation test.
+- Buttons, links and inputs are at least 44px; the Playwright smoke test enforces this.
