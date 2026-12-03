@@ -1,0 +1,211 @@
+{
+  "id": "doh-epi",
+  "version": "2026-draft1",
+  "source": "DRAFT FOR PEDIATRICIAN REVIEW, NOT SIGNED OFF. The DOH issuance itself could not be opened from the build environment. Encoded from secondary sources: the National Immunization Program (NIP) lines printed in the PPS/PIDSP/PFV Childhood Immunization Schedule 2026 annotations (same PDF as the PPS/PIDSP draft) and UNICEF Philippines, 'Routine immunization for children in the Philippines' (information as of 15 November 2022), https://www.unicef.org/philippines/stories/routine-immunization-children-philippines, read 2026-12-03. Must be checked against the current DOH National Immunization Program issuance before sign-off. See docs/REFERENCE_DATA_REVIEW.md.",
+  "overdueGraceDays": 28,
+  "vaccines": [
+    {
+      "code": "BCG",
+      "name": "BCG",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 0,
+          "recommendedAgeDays": 0,
+          "maxAgeDays": 365,
+          "minIntervalFromPreviousDays": null
+        }
+      ],
+      "notes": "Source: at birth; NIP catch-up to 1 year of age."
+    },
+    {
+      "code": "HEPB",
+      "name": "Hepatitis B (birth dose, then in pentavalent)",
+      "doses": [
+        {
+          "label": "Birth dose",
+          "minAgeDays": 0,
+          "recommendedAgeDays": 0,
+          "maxAgeDays": 14,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 4",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: under NIP, birth dose plus 3 doses at 6, 10, 14 weeks; NIP catch-up birth dose up to 14 days old; catch-up pentavalent doses up to 2 years. CHECK: a missed birth dose is shown as past its maximum age and the later doses still count."
+    },
+    {
+      "code": "DTP",
+      "name": "Diphtheria, tetanus, pertussis (in pentavalent)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: pentavalent at 6, 10 and 14 weeks; catch-up pentavalent doses up to 2 years; minimum interval 4 weeks (from the PPS/PIDSP annotation)."
+    },
+    {
+      "code": "HIB",
+      "name": "Haemophilus influenzae type b (in pentavalent)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: pentavalent at 6, 10 and 14 weeks; catch-up pentavalent doses up to 2 years; minimum interval 4 weeks (from the PPS/PIDSP annotation)."
+    },
+    {
+      "code": "OPV",
+      "name": "Oral polio vaccine",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: OPV at 6, 10 and 14 weeks. CHECK: 4-week minimum interval taken from the PPS/PIDSP polio annotation. Not encoded: campaign (SIA) doses do not count toward the primary series."
+    },
+    {
+      "code": "IPV",
+      "name": "Inactivated polio vaccine",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 274,
+          "recommendedAgeDays": 274,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        }
+      ],
+      "notes": "Source: IPV dose 1 at 14 weeks, dose 2 at 9 months. CHECK: no minimum interval is given in the sources read."
+    },
+    {
+      "code": "PCV",
+      "name": "Pneumococcal conjugate",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: NIP PCV at 6, 10, 14 weeks. CHECK: 4-week minimum interval taken from the PPS/PIDSP annotation (4 to 8 weeks apart)."
+    },
+    {
+      "code": "MMR",
+      "name": "Measles, mumps, rubella",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 274,
+          "recommendedAgeDays": 274,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 365,
+          "recommendedAgeDays": 365,
+          "maxAgeDays": 730,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: NIP MMR at 9 and 12 months; NIP may give MMR to age 2 during catch-up; minimum 4 weeks between doses (PPS/PIDSP annotation). Not encoded: MR up to age 5 in catch-up, school-based MR."
+    }
+  ]
+}

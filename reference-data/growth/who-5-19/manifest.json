@@ -1,0 +1,43 @@
+{
+  "id": "who-5-19",
+  "version": "2007.1",
+  "source": "WHO Growth Reference 2007 for school-age children and adolescents (de Onis et al., Bulletin of the World Health Organization 2007;85:660-7): LMS tables by month of age, months 60 to 228 (weight-for-age to 120), copied without change from the package data of WHO's own R package 'anthroplus' (github.com/WorldHealthOrganization/anthroplus, version 1.1.0.9000, GPL-3), downloaded 2026-12-03. DRAFT until a pediatrician signs it off in SIGNOFF.json.",
+  "tables": [
+    {
+      "indicator": "length_height_for_age",
+      "sex": "male",
+      "xUnit": "month",
+      "file": "hfa-boys.csv"
+    },
+    {
+      "indicator": "length_height_for_age",
+      "sex": "female",
+      "xUnit": "month",
+      "file": "hfa-girls.csv"
+    },
+    {
+      "indicator": "bmi_for_age",
+      "sex": "male",
+      "xUnit": "month",
+      "file": "bfa-boys.csv"
+    },
+    {
+      "indicator": "bmi_for_age",
+      "sex": "female",
+      "xUnit": "month",
+      "file": "bfa-girls.csv"
+    },
+    {
+      "indicator": "weight_for_age",
+      "sex": "male",
+      "xUnit": "month",
+      "file": "wfa-boys.csv"
+    },
+    {
+      "indicator": "weight_for_age",
+      "sex": "female",
+      "xUnit": "month",
+      "file": "wfa-girls.csv"
+    }
+  ]
+}

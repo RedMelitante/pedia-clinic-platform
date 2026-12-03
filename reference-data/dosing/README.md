@@ -1,6 +1,6 @@
 # Pediatric dosing rules
 
-**Status: not added.** Until rules are added and signed off, the dose helper is switched off and says so. Doctors type the dose themselves.
+**Status: draft added, not signed off.** `rules-2026-draft1.json` holds two draft rules for the pediatrician to correct and extend (review sheet: `docs/REFERENCE_DATA_REVIEW.md`). Until rules are signed off, the dose helper is switched off and says so. Doctors type the dose themselves.
 
 ## File
 
