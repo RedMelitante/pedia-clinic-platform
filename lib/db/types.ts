@@ -255,6 +255,61 @@ export type Database = {
         };
         Relationships: [];
       };
+      diagnoses: {
+        Row: {
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          description: string;
+          icd10_code: string | null;
+          id: string;
+          is_primary: boolean;
+          updated_at: string;
+          visit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          description: string;
+          icd10_code?: string | null;
+          id?: string;
+          is_primary?: boolean;
+          updated_at?: string;
+          visit_id: string;
+        };
+        Update: {
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          description?: string;
+          icd10_code?: string | null;
+          id?: string;
+          is_primary?: boolean;
+          updated_at?: string;
+          visit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "diagnoses_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "diagnoses_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
       doctor_profiles: {
         Row: {
           created_at: string;
@@ -566,6 +621,258 @@ export type Database = {
           },
         ];
       };
+      visit_addenda: {
+        Row: {
+          author_id: string;
+          body: string;
+          clinic_id: string;
+          created_at: string;
+          id: string;
+          visit_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          author_id?: string;
+          body: string;
+          clinic_id: string;
+          created_at?: string;
+          id?: string;
+          visit_id: string;
+        };
+        Update: {
+          author_id?: string;
+          body?: string;
+          clinic_id?: string;
+          created_at?: string;
+          id?: string;
+          visit_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "visit_addenda_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "visit_addenda_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
+      visit_templates: {
+        Row: {
+          clinic_id: string;
+          created_at: string;
+          id: string;
+          sections: NonNullable<Json>;
+          updated_at: string;
+          updated_by: string | null;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          created_at?: string;
+          id?: string;
+          sections: NonNullable<Json>;
+          updated_at?: string;
+          updated_by?: string | null;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        Update: {
+          clinic_id?: string;
+          created_at?: string;
+          id?: string;
+          sections?: NonNullable<Json>;
+          updated_at?: string;
+          updated_by?: string | null;
+          visit_type?: Database["public"]["Enums"]["visit_type"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "visit_templates_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      visits: {
+        Row: {
+          appointment_id: string | null;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          doctor_id: string;
+          id: string;
+          locked_at: string | null;
+          locked_by: string | null;
+          note: NonNullable<Json>;
+          patient_id: string;
+          queue_entry_id: string | null;
+          started_at: string;
+          status: Database["public"]["Enums"]["visit_status"];
+          updated_at: string;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        ComputedFields: never;
+        Insert: {
+          appointment_id?: string | null;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          doctor_id: string;
+          id?: string;
+          locked_at?: string | null;
+          locked_by?: string | null;
+          note?: NonNullable<Json>;
+          patient_id: string;
+          queue_entry_id?: string | null;
+          started_at?: string;
+          status?: Database["public"]["Enums"]["visit_status"];
+          updated_at?: string;
+          visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        Update: {
+          appointment_id?: string | null;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          doctor_id?: string;
+          id?: string;
+          locked_at?: string | null;
+          locked_by?: string | null;
+          note?: NonNullable<Json>;
+          patient_id?: string;
+          queue_entry_id?: string | null;
+          started_at?: string;
+          status?: Database["public"]["Enums"]["visit_status"];
+          updated_at?: string;
+          visit_type?: Database["public"]["Enums"]["visit_type"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "visits_appointment_id_clinic_id_fkey";
+            columns: ["appointment_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "appointments";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "visits_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "visits_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "visits_queue_entry_id_clinic_id_fkey";
+            columns: ["queue_entry_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "queue_entries";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
+      vitals: {
+        Row: {
+          clinic_id: string;
+          created_at: string;
+          deleted_at: string | null;
+          head_circ_cm: number | null;
+          heart_rate: number | null;
+          height_cm: number | null;
+          id: string;
+          length_cm: number | null;
+          measured_at: string;
+          o2_sat: number | null;
+          patient_id: string;
+          recorded_by: string | null;
+          resp_rate: number | null;
+          temp_c: number | null;
+          updated_at: string;
+          visit_id: string | null;
+          weight_g: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          head_circ_cm?: number | null;
+          heart_rate?: number | null;
+          height_cm?: number | null;
+          id?: string;
+          length_cm?: number | null;
+          measured_at?: string;
+          o2_sat?: number | null;
+          patient_id: string;
+          recorded_by?: string | null;
+          resp_rate?: number | null;
+          temp_c?: number | null;
+          updated_at?: string;
+          visit_id?: string | null;
+          weight_g?: number | null;
+        };
+        Update: {
+          clinic_id?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          head_circ_cm?: number | null;
+          heart_rate?: number | null;
+          height_cm?: number | null;
+          id?: string;
+          length_cm?: number | null;
+          measured_at?: string;
+          o2_sat?: number | null;
+          patient_id?: string;
+          recorded_by?: string | null;
+          resp_rate?: number | null;
+          temp_c?: number | null;
+          updated_at?: string;
+          visit_id?: string | null;
+          weight_g?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "vitals_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "vitals_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "vitals_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -681,6 +988,16 @@ export type Database = {
         }[];
       };
       shares_clinic_with: { Args: { p_user_id: string }; Returns: boolean };
+      start_visit: {
+        Args: {
+          p_clinic_id: string;
+          p_note: Json;
+          p_patient_id: string;
+          p_queue_entry_id?: string;
+          p_visit_type: Database["public"]["Enums"]["visit_type"];
+        };
+        Returns: string;
+      };
     };
     Enums: {
       appointment_status: "booked" | "arrived" | "completed" | "cancelled" | "no_show";
@@ -688,6 +1005,7 @@ export type Database = {
       member_status: "invited" | "active" | "removed";
       queue_status: "waiting" | "with_doctor" | "billing" | "finished" | "cancelled";
       sex: "male" | "female";
+      visit_status: "open" | "locked";
       visit_type: "well_child" | "sick" | "vaccine_only" | "follow_up";
     };
     CompositeTypes: {
@@ -807,6 +1125,7 @@ export const Constants = {
       member_status: ["invited", "active", "removed"],
       queue_status: ["waiting", "with_doctor", "billing", "finished", "cancelled"],
       sex: ["male", "female"],
+      visit_status: ["open", "locked"],
       visit_type: ["well_child", "sick", "vaccine_only", "follow_up"],
     },
   },

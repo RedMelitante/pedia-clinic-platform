@@ -62,6 +62,16 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D28 — Visit types.** Well-child check, sick visit, vaccine only, follow-up. Default length 15 minutes (10 to 60 offered).
 - **D29 — Booking notes are not clinical.** The notes box on a booking is for the front desk (for example "bring baby book") and says so on the form. Medical details belong in the visit note (M4).
 
+## Decided during M4 (2026-12-03)
+
+- **D30 — Visit note headings.** Built-in headings per visit type live in `lib/visit-templates.ts` and are headings only. A clinic's doctors can replace them in Settings. Headings are copied into each note when the visit starts, so later edits never change old notes. **NEEDS SIGN-OFF (pediatrician)** on the built-in headings.
+- **D31 — Typing-mistake limits on vitals.** Weight 0.2–200 kg, length/height 20–220 cm, head circumference 15–70 cm, temperature 30–45 °C, heart rate 20–300, breathing rate 5–150, oxygen saturation 50–100. These only reject typos; nothing is flagged as normal or abnormal. **NEEDS SIGN-OFF (pediatrician)** that nothing legitimate is rejected.
+- **D32 — Vitals before the visit.** A secretary can record vitals while the child waits. They attach to the visit when the doctor starts it (same Manila day), or straight away if a visit is already open.
+- **D33 — One open visit per child.** Starting a visit when one is already open returns the open one.
+- **D34 — Locking.** The doctor ticks "Finish and lock" when saving. A locked visit, its vitals and its diagnoses cannot change (enforced in the database). Later remarks are addenda, signed with author and time by the server, and cannot be edited or deleted.
+- **D35 — Diagnoses without the ICD-10 list.** Free text typed by the doctor, code left empty. Once a signed-off list exists, a code is accepted only if it is in that list and the description is taken from the list.
+- **D36 — Any doctor of the clinic** can write in an open visit, lock it, and add addenda (doctors cover for each other). Every action is audited with the user who did it.
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |

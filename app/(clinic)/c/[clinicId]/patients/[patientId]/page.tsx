@@ -3,10 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { addGuardian, updateConsent } from "@/app/actions/patients";
+import { startVisit } from "@/app/actions/visits";
 import { ActionForm } from "@/components/action-form";
-import { CheckField } from "@/components/field";
+import { CheckField, SelectField } from "@/components/field";
 import { GuardianFields } from "@/components/guardian-fields";
 import { PatientSummary } from "@/components/patient-summary";
+import { VitalsList } from "@/components/vitals-list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { recordAudit } from "@/lib/audit";
@@ -14,8 +16,11 @@ import { requireClinic } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 import { ageToday, fullName } from "@/lib/patients";
 import { formatPhMobile } from "@/lib/phone";
+import { can } from "@/lib/roles";
 import { formatManilaDate } from "@/lib/time";
+import { VISIT_TYPES } from "@/lib/validation/appointment";
 import { uuidSchema } from "@/lib/validation/common";
+import { VITALS_COLUMNS } from "@/lib/vitals";
 
 export const metadata: Metadata = { title: t("patients.title") };
 
@@ -87,6 +92,28 @@ export default async function PatientPage({
     ).values(),
   ];
 
+  const [{ data: visits }, { data: vitals }] = await Promise.all([
+    supabase
+      .from("visits")
+      .select("id, visit_type, status, started_at")
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .is("deleted_at", null)
+      .order("started_at", { ascending: false })
+      .limit(20),
+    supabase
+      .from("vitals")
+      .select(VITALS_COLUMNS)
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .is("deleted_at", null)
+      .order("measured_at", { ascending: false })
+      .limit(5),
+  ]);
+  const isDoctor = can.writeClinicalNotes(member.roles);
+  const canVitals = can.recordVitals(member.roles);
+  const openVisit = (visits ?? []).find((visit) => visit.status === "open");
+
   const allergies = Array.isArray(patient.allergies)
     ? patient.allergies.filter((item): item is string => typeof item === "string")
     : [];
@@ -117,6 +144,78 @@ export default async function PatientPage({
             </Link>
           </Button>
         ) : null}
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("visits.title")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            {(visits ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t("visits.none")}</p>
+            ) : (
+              <ul className="flex flex-col divide-y" data-testid="visit-list">
+                {(visits ?? []).map((visit) => (
+                  <li key={visit.id}>
+                    <Link
+                      href={`/c/${clinicId}/patients/${patientId}/visits/${visit.id}`}
+                      className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 py-2 font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      <span>
+                        {formatManilaDate(visit.started_at)} ·{" "}
+                        {t(`visitTypes.${visit.visit_type}`)}
+                      </span>
+                      <span className="text-sm font-normal text-muted-foreground">
+                        {visit.status === "open" ? t("visits.open") : t("visits.locked")}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {isDoctor && !openVisit ? (
+              <ActionForm action={startVisit} submitLabel="visits.start">
+                <input type="hidden" name="clinicId" value={clinicId} />
+                <input type="hidden" name="patientId" value={patientId} />
+                <SelectField
+                  name="visitType"
+                  label={t("appointments.visitType")}
+                  required
+                  defaultValue="sick"
+                >
+                  {VISIT_TYPES.map((type) => (
+                    <option key={type} value={type}>
+                      {t(`visitTypes.${type}`)}
+                    </option>
+                  ))}
+                </SelectField>
+              </ActionForm>
+            ) : null}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("vitals.title")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            <VitalsList clinicId={clinicId} rows={vitals ?? []} />
+            {canVitals ? (
+              <div>
+                <Button asChild variant="outline">
+                  <Link href={`/c/${clinicId}/patients/${patientId}/vitals/new`}>
+                    {t("vitals.record")}
+                  </Link>
+                </Button>
+              </div>
+            ) : null}
+          </CardContent>
+        </Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">

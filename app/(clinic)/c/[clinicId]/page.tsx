@@ -6,6 +6,7 @@ import {
   callNextPatient,
   setAppointmentStatus,
 } from "@/app/actions/appointments";
+import { startVisit } from "@/app/actions/visits";
 import { ActionForm } from "@/components/action-form";
 import { AutoRefresh } from "@/components/auto-refresh";
 import { PageHeader } from "@/components/page-header";
@@ -129,6 +130,16 @@ export default async function ClinicHomePage({ params }: PageProps<"/c/[clinicId
                       {t("queue.openChart")}
                     </Link>
                   </Button>
+                  <ActionForm
+                    action={startVisit}
+                    submitLabel="visits.start"
+                    className="flex flex-col gap-1"
+                  >
+                    <input type="hidden" name="clinicId" value={clinicId} />
+                    <input type="hidden" name="patientId" value={entry.patients.id} />
+                    <input type="hidden" name="visitType" value={entry.visit_type} />
+                    <input type="hidden" name="queueEntryId" value={entry.id} />
+                  </ActionForm>
                 </div>
               ) : null,
             )}

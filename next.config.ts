@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 // Every page is per-user and behind sign-in, so nothing is prerendered or
 // cached across users.
 const nextConfig: NextConfig = {
+  // Signed-off clinical reference files are read at run time (lib/clinical/reference.ts).
+  outputFileTracingIncludes: { "/**": ["./reference-data/**"] },
   turbopack: {
     rules: {
       "*.css": {

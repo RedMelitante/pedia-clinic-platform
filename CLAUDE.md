@@ -73,3 +73,8 @@ Before starting any task, read:
 - Screens are split so a redesign only touches presentation: pages load data and pass plain props to components such as `components/queue-board.tsx` and `components/patient-picker.tsx`; shared reads live in `lib/queries.ts`.
 - Clinic-day logic (today's queue, day and week ranges) uses the Manila helpers in `lib/time.ts` (`manilaIsoDate`, `manilaDayRangeUtc`, `manilaDateTimeToUtc`), never the server's local date.
 - SQL functions that create rows (`book_appointments`, `add_to_queue`) write their own `audit_log` rows; status updates call `recordAudit()`.
+
+## Conventions set in M4
+- Clinical reference files are read only through `lib/clinical/reference.ts`, which refuses any dataset without an entry in `reference-data/SIGNOFF.json`. Tests use made-up fixture rows in a temp folder, never real clinical values.
+- A locked visit is frozen in the database (`private.guard_visit_lock`, `private.visit_must_be_open`); new clinical child tables of `visits` should attach the `visit_must_be_open` trigger.
+- Limits in Zod schemas and CHECK constraints for measurements only catch typing mistakes and are listed in `docs/DECISIONS.md` for sign-off.

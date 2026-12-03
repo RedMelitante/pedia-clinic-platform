@@ -58,12 +58,19 @@ Notes from M3:
 - No clinic hours or per-doctor schedules yet, so any time can be booked and overlaps are allowed (D26).
 
 ### M4 — Visits and vitals
-- [ ] Visit templates (well-child, sick, vaccine) + per-clinic editing
-- [ ] Visit note editor (tablet-friendly), vitals entry
-- [ ] ICD-10 search (from `reference-data/icd10/`)
-- [ ] Lock visit; addenda
-- [ ] Previous visits sidebar
-- [ ] Audit on view/create/update
+- [x] Visit templates (well-child, sick, vaccine) + per-clinic editing
+- [x] Visit note editor (tablet-friendly), vitals entry
+- [x] ICD-10 search (from `reference-data/icd10/`) — built, but switched off until the list is added and signed off
+- [x] Lock visit; addenda
+- [x] Previous visits sidebar
+- [x] Audit on view/create/update
+
+Notes from M4:
+- **ICD-10 list is missing.** `reference-data/icd10/` has only a README with the file format. Until a signed-off list is added, diagnoses are saved as the doctor's own text with no code.
+- Built-in note headings are headings only (no checklists or clinical prompts). The pediatrician should review them (D30).
+- Vitals limits only catch typing mistakes; they need the pediatrician's review (D31). No blood pressure field yet (not in the PRD list).
+- The note saves when the doctor taps Save; there is no autosave yet.
+- A wrong vitals entry is removed and entered again rather than edited.
 
 ### M5 — Growth charts
 - [ ] Load WHO LMS tables from `reference-data/growth/` (blocked until data is added and signed off)
