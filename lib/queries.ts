@@ -63,3 +63,15 @@ export async function listSiblings(
   }
   return [...byId.values()];
 }
+
+/** Display names of everyone who has been a member of the clinic, by user id. */
+export async function listMemberNames(
+  supabase: Client,
+  clinicId: string,
+): Promise<Map<string, string>> {
+  const { data } = await supabase
+    .from("clinic_members")
+    .select("user_id, display_name")
+    .eq("clinic_id", clinicId);
+  return new Map((data ?? []).map((row) => [row.user_id, row.display_name]));
+}

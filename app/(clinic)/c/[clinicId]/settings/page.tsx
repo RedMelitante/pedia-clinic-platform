@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import {
   inviteStaff,
@@ -9,6 +10,7 @@ import {
 import { ActionForm } from "@/components/action-form";
 import { CheckField, Field } from "@/components/field";
 import { PageHeader } from "@/components/page-header";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { requireClinic } from "@/lib/auth";
 import { t } from "@/lib/i18n";
@@ -44,7 +46,11 @@ export default async function SettingsPage({
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <PageHeader title={t("settings.title")} />
+      <PageHeader title={t("settings.title")}>
+        <Button asChild variant="outline">
+          <Link href={`/c/${clinicId}/settings/templates`}>{t("templates.link")}</Link>
+        </Button>
+      </PageHeader>
 
       <Card>
         <CardHeader>
