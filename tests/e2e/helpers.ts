@@ -53,6 +53,9 @@ export async function setUpTwoStep(page: Page) {
   await expect(page.getByRole("heading", { name: en.mfa.setupTitle })).toBeVisible();
   await page.getByRole("button", { name: en.mfa.start }).click();
   const secret = (await page.getByTestId("totp-secret").innerText()).trim();
+  // Avoid typing a code in the last seconds of its 30-second window.
+  const msLeft = 30_000 - (Date.now() % 30_000);
+  if (msLeft < 4_000) await page.waitForTimeout(msLeft + 250);
   await page.getByLabel(en.mfa.code).fill(totp(secret));
   await page.getByRole("button", { name: en.mfa.verify }).click();
   return secret;
@@ -108,4 +111,25 @@ export async function openNav(page: Page) {
 /** Error messages shown by the app (excludes the framework's route announcer). */
 export function alertMessage(page: Page) {
   return page.locator('[role="alert"]:not(#__next-route-announcer__)');
+}
+
+/**
+ * Sign up a fake owner-doctor, create a clinic, pass two-step sign-in.
+ * Returns the clinic's base URL, e.g. http://127.0.0.1:3100/c/<id>.
+ */
+export async function setUpClinic(
+  page: Page,
+  testInfo: TestInfo,
+  displayName = "Dr. Test Owner",
+) {
+  await signUp(page, fakeEmail(testInfo, "owner"));
+  await expect(page).toHaveURL(/\/clinics$/);
+  await page.getByLabel(en.clinics.name).fill(`Test Clinic ${testInfo.project.name}`);
+  await page.getByLabel(en.clinics.yourName).fill(displayName);
+  await page.getByLabel(en.clinics.isDoctor).check();
+  await page.getByRole("button", { name: en.clinics.create }).click();
+  await expect(page).toHaveURL(/\/account\/mfa\?next=/);
+  await setUpTwoStep(page);
+  await expect(page).toHaveURL(/\/c\/[0-9a-f-]{36}$/);
+  return page.url();
 }

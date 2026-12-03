@@ -2,7 +2,7 @@
 
 A clinic app for private pediatric clinics in the Philippines, centred on vaccines, growth and parents. Working name; see `docs/DECISIONS.md`.
 
-**Status:** M1 is done: sign-in with two-step codes, clinics, staff invites and roles, doctor profiles and the audit log. There are no patient features yet. Use **fake patient data only** until the pilot is approved.
+**Status:** M1 is done: sign-in with two-step codes, clinics, staff invites and roles, doctor profiles and the audit log. Patient registration, guardians, siblings and search are in (M2). Use **fake patient data only** until the pilot is approved.
 
 ## Read first
 

@@ -33,12 +33,17 @@ Notes from M1:
 - The audit log has no viewer screen yet; owners can read it through the database. A viewer comes with M8 reports.
 
 ### M2 — Patients and guardians
-- [ ] Patient registration form + Zod schema
-- [ ] Guardians, linking, sibling detection by mobile number
-- [ ] Reminder consent capture (who recorded it, when)
-- [ ] Patient search (child, guardian, mobile)
-- [ ] Patient page: summary header (age, allergies, guardians, siblings)
-- [ ] Pediatric age display function + tests
+- [x] Patient registration form + Zod schema
+- [x] Guardians, linking, sibling detection by mobile number
+- [x] Reminder consent capture (who recorded it, when)
+- [x] Patient search (child, guardian, mobile)
+- [x] Patient page: summary header (age, allergies, guardians, siblings)
+- [x] Pediatric age display function + tests
+
+Notes from M2:
+- Corrected age for preterm babies is not shown yet; gestational age is stored. Waiting for the pediatrician's rules.
+- Patients have no delete button. Soft-delete with a reason comes with the M9 onboarding/cleanup work.
+- Age display thresholds and the typing-mistake limits on birth details need the pediatrician's review (D19, D20).
 
 ### M3 — Appointments and queue
 - [ ] Doctor calendar (day/week), visit types

@@ -231,6 +231,197 @@ export type Database = {
         };
         Relationships: [];
       };
+      guardians: {
+        Row: {
+          clinic_id: string;
+          consent_recorded_at: string | null;
+          consent_recorded_by: string | null;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          email: string | null;
+          full_name: string;
+          id: string;
+          mobile: string | null;
+          relationship_default: string | null;
+          reminder_consent: boolean;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          consent_recorded_at?: string | null;
+          consent_recorded_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          email?: string | null;
+          full_name: string;
+          id?: string;
+          mobile?: string | null;
+          relationship_default?: string | null;
+          reminder_consent?: boolean;
+          updated_at?: string;
+        };
+        Update: {
+          clinic_id?: string;
+          consent_recorded_at?: string | null;
+          consent_recorded_by?: string | null;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          email?: string | null;
+          full_name?: string;
+          id?: string;
+          mobile?: string | null;
+          relationship_default?: string | null;
+          reminder_consent?: boolean;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "guardians_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      patient_guardians: {
+        Row: {
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          guardian_id: string;
+          id: string;
+          is_primary: boolean;
+          patient_id: string;
+          relationship: string;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          guardian_id: string;
+          id?: string;
+          is_primary?: boolean;
+          patient_id: string;
+          relationship: string;
+          updated_at?: string;
+        };
+        Update: {
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          guardian_id?: string;
+          id?: string;
+          is_primary?: boolean;
+          patient_id?: string;
+          relationship?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "patient_guardians_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "patient_guardians_guardian_id_clinic_id_fkey";
+            columns: ["guardian_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "guardians";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "patient_guardians_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
+      patients: {
+        Row: {
+          allergies: NonNullable<Json>;
+          birth_length_cm: number | null;
+          birth_weight_g: number | null;
+          blood_type: string | null;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          dob: string;
+          first_name: string;
+          gestational_age_days: number | null;
+          gestational_age_weeks: number | null;
+          id: string;
+          last_name: string;
+          middle_name: string | null;
+          notes: string | null;
+          sex: Database["public"]["Enums"]["sex"];
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          allergies?: NonNullable<Json>;
+          birth_length_cm?: number | null;
+          birth_weight_g?: number | null;
+          blood_type?: string | null;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          dob: string;
+          first_name: string;
+          gestational_age_days?: number | null;
+          gestational_age_weeks?: number | null;
+          id?: string;
+          last_name: string;
+          middle_name?: string | null;
+          notes?: string | null;
+          sex: Database["public"]["Enums"]["sex"];
+          updated_at?: string;
+        };
+        Update: {
+          allergies?: NonNullable<Json>;
+          birth_length_cm?: number | null;
+          birth_weight_g?: number | null;
+          blood_type?: string | null;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          dob?: string;
+          first_name?: string;
+          gestational_age_days?: number | null;
+          gestational_age_weeks?: number | null;
+          id?: string;
+          last_name?: string;
+          middle_name?: string | null;
+          notes?: string | null;
+          sex?: Database["public"]["Enums"]["sex"];
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "patients_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
     };
     Views: {
       [_ in never]: never;
@@ -274,11 +465,61 @@ export type Database = {
         Returns: boolean;
       };
       is_clinic_member: { Args: { p_clinic_id: string }; Returns: boolean };
+      link_guardian: {
+        Args: {
+          p_clinic_id: string;
+          p_email?: string;
+          p_full_name: string;
+          p_is_primary?: boolean;
+          p_mobile?: string;
+          p_patient_id: string;
+          p_relationship: string;
+          p_reminder_consent?: boolean;
+        };
+        Returns: string;
+      };
+      register_patient: {
+        Args: {
+          p_allergies?: Json;
+          p_birth_length_cm?: number;
+          p_birth_weight_g?: number;
+          p_blood_type?: string;
+          p_clinic_id: string;
+          p_dob: string;
+          p_first_name: string;
+          p_gestational_age_days?: number;
+          p_gestational_age_weeks?: number;
+          p_guardian_email?: string;
+          p_guardian_mobile?: string;
+          p_guardian_name: string;
+          p_guardian_relationship: string;
+          p_last_name: string;
+          p_middle_name?: string;
+          p_notes?: string;
+          p_reminder_consent?: boolean;
+          p_sex: Database["public"]["Enums"]["sex"];
+        };
+        Returns: string;
+      };
+      search_patients: {
+        Args: { p_clinic_id: string; p_limit?: number; p_query: string };
+        Returns: {
+          dob: string;
+          first_name: string;
+          guardian_mobile: string;
+          guardian_name: string;
+          id: string;
+          last_name: string;
+          middle_name: string;
+          sex: Database["public"]["Enums"]["sex"];
+        }[];
+      };
       shares_clinic_with: { Args: { p_user_id: string }; Returns: boolean };
     };
     Enums: {
       clinic_role: "owner" | "doctor" | "secretary";
       member_status: "invited" | "active" | "removed";
+      sex: "male" | "female";
     };
     CompositeTypes: {
       [_ in never]: never;
@@ -394,6 +635,7 @@ export const Constants = {
     Enums: {
       clinic_role: ["owner", "doctor", "secretary"],
       member_status: ["invited", "active", "removed"],
+      sex: ["male", "female"],
     },
   },
 } as const;

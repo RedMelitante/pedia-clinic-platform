@@ -1,0 +1,278 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { addGuardian, updateConsent } from "@/app/actions/patients";
+import { ActionForm } from "@/components/action-form";
+import { CheckField } from "@/components/field";
+import { GuardianFields } from "@/components/guardian-fields";
+import { PatientSummary } from "@/components/patient-summary";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { recordAudit } from "@/lib/audit";
+import { requireClinic } from "@/lib/auth";
+import { t } from "@/lib/i18n";
+import { ageToday, fullName } from "@/lib/patients";
+import { formatPhMobile } from "@/lib/phone";
+import { formatManilaDate } from "@/lib/time";
+import { uuidSchema } from "@/lib/validation/common";
+
+export const metadata: Metadata = { title: t("patients.title") };
+
+export default async function PatientPage({
+  params,
+}: PageProps<"/c/[clinicId]/patients/[patientId]">) {
+  const { clinicId, patientId } = await params;
+  if (!uuidSchema.safeParse(patientId).success) notFound();
+  const { supabase, member } = await requireClinic(clinicId);
+  const canEdit = member.roles.includes("doctor") || member.roles.includes("secretary");
+
+  const { data: patient } = await supabase
+    .from("patients")
+    .select(
+      "id, first_name, middle_name, last_name, sex, dob, birth_weight_g, birth_length_cm, gestational_age_weeks, gestational_age_days, blood_type, allergies, notes",
+    )
+    .eq("id", patientId)
+    .eq("clinic_id", clinicId)
+    .is("deleted_at", null)
+    .maybeSingle();
+  if (!patient) notFound();
+
+  // Opening a chart is audited (CLAUDE.md rule 3).
+  await recordAudit(supabase, {
+    clinicId,
+    action: "view",
+    entity: "patients",
+    entityId: patientId,
+  });
+
+  const { data: links } = await supabase
+    .from("patient_guardians")
+    .select(
+      "relationship, is_primary, guardians(id, full_name, mobile, email, reminder_consent, consent_recorded_at)",
+    )
+    .eq("patient_id", patientId)
+    .is("deleted_at", null)
+    .order("is_primary", { ascending: false })
+    .order("created_at");
+  const guardians = (links ?? []).flatMap((link) =>
+    link.guardians
+      ? [
+          {
+            ...link.guardians,
+            relationship: link.relationship,
+            isPrimary: link.is_primary,
+          },
+        ]
+      : [],
+  );
+
+  const guardianIds = guardians.map((guardian) => guardian.id);
+  const { data: siblingLinks } =
+    guardianIds.length > 0
+      ? await supabase
+          .from("patient_guardians")
+          .select("patients(id, first_name, middle_name, last_name, dob, deleted_at)")
+          .in("guardian_id", guardianIds)
+          .neq("patient_id", patientId)
+          .is("deleted_at", null)
+      : { data: [] };
+  const siblings = [
+    ...new Map(
+      (siblingLinks ?? [])
+        .flatMap((link) =>
+          link.patients && !link.patients.deleted_at ? [link.patients] : [],
+        )
+        .map((sibling) => [sibling.id, sibling]),
+    ).values(),
+  ];
+
+  const allergies = Array.isArray(patient.allergies)
+    ? patient.allergies.filter((item): item is string => typeof item === "string")
+    : [];
+  const hasBirthDetails =
+    patient.birth_weight_g !== null ||
+    patient.birth_length_cm !== null ||
+    patient.gestational_age_weeks !== null;
+
+  return (
+    <div className="mx-auto flex max-w-4xl flex-col gap-6">
+      <PatientSummary patient={patient} allergies={allergies} />
+
+      {canEdit ? (
+        <div>
+          <Button asChild variant="outline">
+            <Link href={`/c/${clinicId}/patients/${patientId}/edit`}>
+              {t("patients.edit")}
+            </Link>
+          </Button>
+        </div>
+      ) : null}
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("patients.guardians")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col divide-y">
+              {guardians.map((guardian) => (
+                <li
+                  key={guardian.id}
+                  className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0"
+                >
+                  <p className="font-medium">
+                    {guardian.full_name}
+                    <span className="font-normal text-muted-foreground">
+                      {" "}
+                      · {guardian.relationship}
+                      {guardian.isPrimary ? ` · ${t("patients.primary")}` : ""}
+                    </span>
+                  </p>
+                  {guardian.mobile ? (
+                    <a
+                      href={`tel:${guardian.mobile}`}
+                      aria-label={t("patients.call", { name: guardian.full_name })}
+                      className="inline-flex min-h-11 w-fit min-w-11 items-center font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      {formatPhMobile(guardian.mobile)}
+                    </a>
+                  ) : null}
+                  {guardian.email ? <p className="text-sm">{guardian.email}</p> : null}
+                  <p className="text-sm text-muted-foreground">
+                    {guardian.reminder_consent
+                      ? t("patients.consentYes")
+                      : t("patients.consentNo")}
+                    {guardian.consent_recorded_at
+                      ? ` (${t("patients.consentRecorded", {
+                          date: formatManilaDate(guardian.consent_recorded_at),
+                        })})`
+                      : ""}
+                  </p>
+                  {canEdit ? (
+                    <ActionForm
+                      action={updateConsent}
+                      submitLabel={
+                        guardian.reminder_consent
+                          ? "patients.turnConsentOff"
+                          : "patients.turnConsentOn"
+                      }
+                      submitVariant="outline"
+                      className="flex flex-col gap-2"
+                    >
+                      <input type="hidden" name="clinicId" value={clinicId} />
+                      <input type="hidden" name="patientId" value={patientId} />
+                      <input type="hidden" name="guardianId" value={guardian.id} />
+                      <input
+                        type="hidden"
+                        name="reminderConsent"
+                        value={guardian.reminder_consent ? "false" : "true"}
+                      />
+                    </ActionForm>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+
+        <div className="flex flex-col gap-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                <h2>{t("patients.siblings")}</h2>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {siblings.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  {t("patients.noSiblings")}
+                </p>
+              ) : (
+                <ul className="flex flex-col gap-1">
+                  {siblings.map((sibling) => (
+                    <li key={sibling.id}>
+                      <Link
+                        href={`/c/${clinicId}/patients/${sibling.id}`}
+                        className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
+                      >
+                        {fullName(sibling)} · {ageToday(sibling.dob)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
+
+          {hasBirthDetails || patient.notes ? (
+            <Card>
+              <CardHeader>
+                <CardTitle>
+                  <h2>{t("patients.birthDetails")}</h2>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                  {patient.birth_weight_g !== null ? (
+                    <>
+                      <dt className="text-muted-foreground">
+                        {t("patients.birthWeight")}
+                      </dt>
+                      <dd>{patient.birth_weight_g}</dd>
+                    </>
+                  ) : null}
+                  {patient.birth_length_cm !== null ? (
+                    <>
+                      <dt className="text-muted-foreground">
+                        {t("patients.birthLength")}
+                      </dt>
+                      <dd>{patient.birth_length_cm}</dd>
+                    </>
+                  ) : null}
+                  {patient.gestational_age_weeks !== null ? (
+                    <>
+                      <dt className="text-muted-foreground">{t("patients.gaWeeks")}</dt>
+                      <dd>
+                        {t("patients.gaValue", {
+                          weeks: patient.gestational_age_weeks,
+                          days: patient.gestational_age_days ?? 0,
+                        })}
+                      </dd>
+                    </>
+                  ) : null}
+                  {patient.notes ? (
+                    <>
+                      <dt className="text-muted-foreground">{t("patients.notes")}</dt>
+                      <dd className="whitespace-pre-wrap">{patient.notes}</dd>
+                    </>
+                  ) : null}
+                </dl>
+              </CardContent>
+            </Card>
+          ) : null}
+        </div>
+      </div>
+
+      {canEdit ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("patients.addGuardian")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ActionForm action={addGuardian} submitLabel="patients.add">
+              <input type="hidden" name="clinicId" value={clinicId} />
+              <input type="hidden" name="patientId" value={patientId} />
+              <GuardianFields clinicId={clinicId} />
+              <CheckField name="isPrimary" label={t("patients.makePrimary")} />
+            </ActionForm>
+          </CardContent>
+        </Card>
+      ) : null}
+    </div>
+  );
+}

@@ -77,3 +77,74 @@ export function CheckField({ name, label, value, defaultChecked, disabled }: Che
     </label>
   );
 }
+
+type SelectProps = Omit<ComponentProps<"select">, "id"> & {
+  name: string;
+  label: string;
+};
+
+/** Labelled native select (works well on tablets) with its validation error. */
+export function SelectField({ name, label, required, children, ...props }: SelectProps) {
+  const error = useFieldError(name);
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={name}>
+        {label}
+        {required ? null : (
+          <span className="font-normal text-muted-foreground">
+            ({t("common.optional")})
+          </span>
+        )}
+      </Label>
+      <select
+        id={name}
+        name={name}
+        required={required}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${name}-error` : undefined}
+        className="h-11 w-full rounded-md border border-input bg-transparent px-3 text-base shadow-xs aria-invalid:border-destructive"
+        {...props}
+      >
+        {children}
+      </select>
+      {error ? (
+        <p id={`${name}-error`} className="text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+type TextAreaProps = Omit<ComponentProps<"textarea">, "id"> & {
+  name: string;
+  label: string;
+  hint?: string;
+};
+
+export function TextAreaField({ name, label, hint, required, ...props }: TextAreaProps) {
+  const error = useFieldError(name);
+  return (
+    <div className="flex flex-col gap-1.5">
+      <Label htmlFor={name}>
+        {label}
+        {required ? null : (
+          <span className="font-normal text-muted-foreground">
+            ({t("common.optional")})
+          </span>
+        )}
+      </Label>
+      <textarea
+        id={name}
+        name={name}
+        required={required}
+        rows={3}
+        aria-invalid={error ? true : undefined}
+        className="min-h-11 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs aria-invalid:border-destructive"
+        {...props}
+      />
+      {hint ? <p className="text-sm text-muted-foreground">{hint}</p> : null}
+      {error ? <p className="text-sm text-destructive">{error}</p> : null}
+    </div>
+  );
+}
