@@ -1,0 +1,330 @@
+{
+  "id": "pps-pidsp",
+  "version": "2026-draft1",
+  "source": "DRAFT FOR PEDIATRICIAN REVIEW, NOT SIGNED OFF. Encoded from the annotations of: Childhood Immunization Schedule 2026 (revised July 2026), Philippine Pediatric Society (PPS), Pediatric Infectious Disease Society of the Philippines (PIDSP) and Philippine Foundation for Vaccination (PFV), https://www.pidsphil.org/home/wp-content/uploads/2026/06/Revised-July-2026-PIDSP-Immunization-Calendar_ea6.pdf, read 2026-12-03. The age grid on page 1 could not be read by machine, so recommended ages come from the annotations only. See docs/REFERENCE_DATA_REVIEW.md.",
+  "overdueGraceDays": 28,
+  "vaccines": [
+    {
+      "code": "BCG",
+      "name": "BCG",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 0,
+          "recommendedAgeDays": 0,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        }
+      ],
+      "notes": "Source: minimum age at birth; single dose as early as possible, ideally within the first 2 months. Not encoded: PPD testing before late doses, HIV-related rules, dose volume by age."
+    },
+    {
+      "code": "HEPB",
+      "name": "Hepatitis B",
+      "doses": [
+        {
+          "label": "Birth dose",
+          "minAgeDays": 0,
+          "recommendedAgeDays": 0,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 28,
+          "recommendedAgeDays": 30,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 168,
+          "recommendedAgeDays": 183,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 56
+        }
+      ],
+      "notes": "Source: birth dose within 24 hours (monovalent, newborns 2 kg or more); dose 2 at 1 to 2 months; dose 3 not before 24 weeks; minimum intervals 4 weeks (1 to 2), 8 weeks (2 to 3), 16 weeks (1 to 3). CHECK: dose 3 recommended age taken as 6 months from the '0, 1, 6 months' wording. Not encoded: the 16-week rule between doses 1 and 3, a 4th dose when the last dose was before 24 weeks, rules for babies of HBsAg-positive mothers and babies under 2 kg."
+    },
+    {
+      "code": "DTP",
+      "name": "Diphtheria, tetanus, pertussis (DTwP or DTaP combinations)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": 2557,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": 2557,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": 2557,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Booster 1",
+          "minAgeDays": 365,
+          "recommendedAgeDays": 365,
+          "maxAgeDays": 2557,
+          "minIntervalFromPreviousDays": 183
+        },
+        {
+          "label": "Booster 2",
+          "minAgeDays": 1461,
+          "recommendedAgeDays": 1461,
+          "maxAgeDays": 2557,
+          "minIntervalFromPreviousDays": null
+        }
+      ],
+      "notes": "Source: minimum age 6 weeks; maximum age 7 years 0 days; primary 3 doses at least 4 weeks apart; boosters at 12 to 18 months and 4 to 6 years. CHECK: recommended ages of the primary doses are set to the earliest allowed ages (6, 10, 14 weeks) because the grid could not be read; the 6-month gap before booster 1 comes from the catch-up wording; the minimum gap before booster 2 was unclear in the text and is left blank. Not encoded: a 5th dose is not needed if the 4th was given at age 4 or older."
+    },
+    {
+      "code": "TDAP",
+      "name": "Tdap (or Td) for ages 7 to 18",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 2557,
+          "recommendedAgeDays": 2557,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        }
+      ],
+      "notes": "Source: minimum age 7 years; one Tdap at 7 to 18 years, then every 10 years. Not encoded: 10-yearly boosters, catch-up for unvaccinated children, pregnancy doses, school-based Td."
+    },
+    {
+      "code": "IPV",
+      "name": "Polio (IPV)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Booster 1",
+          "minAgeDays": 365,
+          "recommendedAgeDays": 365,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 183
+        },
+        {
+          "label": "Booster 2",
+          "minAgeDays": 1461,
+          "recommendedAgeDays": 1461,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        }
+      ],
+      "notes": "Source (IPV-only schedule): minimum age 6 weeks; 3 doses at least 4 weeks apart; first booster at 12 to 18 months, 6 months after dose 3; second booster at 4 to 6 years. CHECK: recommended ages of the primary doses are set to the earliest allowed ages. Not encoded: OPV doses, mixed OPV and IPV schedules, the rule that a 4th dose is not needed if dose 3 was given at age 4 or older."
+    },
+    {
+      "code": "HIB",
+      "name": "Haemophilus influenzae type b",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Booster",
+          "minAgeDays": 365,
+          "recommendedAgeDays": 365,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 183
+        }
+      ],
+      "notes": "Source: minimum age 6 weeks; primary 3 doses at 4-week intervals; booster at 12 to 15 months, 6 months after dose 3. CHECK: recommended ages of the primary doses are set to the earliest allowed ages. Not encoded: catch-up schedules that depend on age at first dose, no catch-up from age 5 unless high risk, high-risk schedules."
+    },
+    {
+      "code": "PCV",
+      "name": "Pneumococcal conjugate",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 42,
+          "recommendedAgeDays": 42,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 70,
+          "recommendedAgeDays": 70,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        },
+        {
+          "label": "Dose 3",
+          "minAgeDays": 98,
+          "recommendedAgeDays": 98,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: minimum age 6 weeks; primary 3 doses 4 to 8 weeks apart; 1 booster. Not encoded: the booster, because its age and maximum age depend on the product (PHiD-CV10, PCV10-SII, PCV13/15/20); catch-up by age; preterm and high-risk schedules; PPSV23."
+    },
+    {
+      "code": "MEASLES",
+      "name": "Measles (monovalent, or MMR/MR if unavailable)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 274,
+          "recommendedAgeDays": 274,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        }
+      ],
+      "notes": "Source: minimum age 9 months. Not encoded: outbreak dosing from 6 months, delays after IVIG or RIG."
+    },
+    {
+      "code": "MMR",
+      "name": "Measles, mumps, rubella",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 365,
+          "recommendedAgeDays": 365,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 393,
+          "recommendedAgeDays": 1461,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: minimum age 12 months; 2 doses; dose 2 usually at 4 to 6 years, may be earlier with a minimum of 4 weeks. Not encoded: MMRV, delays after IVIG or RIG."
+    },
+    {
+      "code": "VAR",
+      "name": "Varicella",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 365,
+          "recommendedAgeDays": 365,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 393,
+          "recommendedAgeDays": 1461,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 28
+        }
+      ],
+      "notes": "Source: minimum age 12 months; 2 doses; dose 2 usually at 4 to 6 years, may be earlier at 3 months after dose 1; a dose given 4 weeks after dose 1 is valid. Not encoded: different intervals from age 13, MMRV."
+    },
+    {
+      "code": "JE",
+      "name": "Japanese encephalitis (live)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 274,
+          "recommendedAgeDays": 274,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 639,
+          "recommendedAgeDays": 639,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 365
+        }
+      ],
+      "notes": "Source: minimum age 9 months; ages 9 months to 17 years, 2 doses 12 months apart. CHECK: the source gives the spacing, not a minimum interval; 12 months is used for both. Not encoded: single dose over 17 years."
+    },
+    {
+      "code": "HEPA",
+      "name": "Hepatitis A (inactivated)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 365,
+          "recommendedAgeDays": 365,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 548,
+          "recommendedAgeDays": 548,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 183
+        }
+      ],
+      "notes": "Source: inactivated vaccine, minimum age 12 months, 2 doses at least 6 months apart. Not encoded: the live attenuated vaccine (minimum 18 months, single dose)."
+    },
+    {
+      "code": "HPV",
+      "name": "Human papillomavirus (2-dose schedule, ages 9 to 14)",
+      "doses": [
+        {
+          "label": "Dose 1",
+          "minAgeDays": 3287,
+          "recommendedAgeDays": 3287,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": null
+        },
+        {
+          "label": "Dose 2",
+          "minAgeDays": 3439,
+          "recommendedAgeDays": 3470,
+          "maxAgeDays": null,
+          "minIntervalFromPreviousDays": 152
+        }
+      ],
+      "notes": "Source: minimum age 9 years; ages 9 to 14, 2 doses at 0 and 6 to 12 months; minimum interval 5 months. Not encoded: 3-dose schedule from age 15 and for immunocompromised patients, third dose when the gap was under 5 months, which products are for females only."
+    }
+  ]
+}

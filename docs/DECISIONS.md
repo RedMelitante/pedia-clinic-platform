@@ -115,6 +115,7 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D63 — Legal pages are placeholders.** `/legal/privacy`, `/legal/terms` and `/legal/dpa` exist and say plainly that the text is not written. No legal wording was drafted by Claude. **NEEDS SIGN-OFF (lawyer / privacy adviser)** before any real patient data.
 - **D64 — Demo data.** `pnpm db:seed` creates a fake clinic through the same functions the app uses, never with the service-role key, and refuses to run against anything but a local database.
 - **D65 — Browser security headers.** HSTS, a Permissions-Policy that turns off camera, microphone and location, and a Content-Security-Policy limited to the app and its Supabase project. Inline scripts are still allowed because Next.js needs them without nonces; tightening this is security review item 4.
+- **D66 — Draft reference data ahead of the pediatrician (owner's request, 2026-12-03).** WHO growth tables, two vaccine schedules and two dosing rules are now in `reference-data/` as drafts copied from named sources, with a review sheet (`docs/REFERENCE_DATA_REVIEW.md`) for the pediatrician to mark up. None has a sign-off entry, so the app still ignores them. ICD-10 is not included: the WHO file could not be downloaded here and its licence for commercial software needs confirming.
 
 ## Still open — needs a specific person
 

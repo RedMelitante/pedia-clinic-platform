@@ -1,0 +1,79 @@
+{
+  "id": "who-0-5",
+  "version": "2006.1",
+  "source": "WHO Child Growth Standards (World Health Organization, 2006-2007): LMS tables by day of age (weight, length/height, BMI, head circumference) and by 0.1 cm (weight-for-length, weight-for-height), copied without change from the data-raw/growthstandards files of WHO's own R package 'anthro' (github.com/WorldHealthOrganization/anthro, version 1.1.0.9000, GPL-3), downloaded 2026-12-03. DRAFT until a pediatrician signs it off in SIGNOFF.json.",
+  "tables": [
+    {
+      "indicator": "weight_for_age",
+      "sex": "male",
+      "xUnit": "day",
+      "file": "wfa-boys.csv"
+    },
+    {
+      "indicator": "weight_for_age",
+      "sex": "female",
+      "xUnit": "day",
+      "file": "wfa-girls.csv"
+    },
+    {
+      "indicator": "length_height_for_age",
+      "sex": "male",
+      "xUnit": "day",
+      "file": "lhfa-boys.csv"
+    },
+    {
+      "indicator": "length_height_for_age",
+      "sex": "female",
+      "xUnit": "day",
+      "file": "lhfa-girls.csv"
+    },
+    {
+      "indicator": "bmi_for_age",
+      "sex": "male",
+      "xUnit": "day",
+      "file": "bfa-boys.csv"
+    },
+    {
+      "indicator": "bmi_for_age",
+      "sex": "female",
+      "xUnit": "day",
+      "file": "bfa-girls.csv"
+    },
+    {
+      "indicator": "head_circ_for_age",
+      "sex": "male",
+      "xUnit": "day",
+      "file": "hcfa-boys.csv"
+    },
+    {
+      "indicator": "head_circ_for_age",
+      "sex": "female",
+      "xUnit": "day",
+      "file": "hcfa-girls.csv"
+    },
+    {
+      "indicator": "weight_for_length",
+      "sex": "male",
+      "xUnit": "cm",
+      "file": "wfl-boys.csv"
+    },
+    {
+      "indicator": "weight_for_length",
+      "sex": "female",
+      "xUnit": "cm",
+      "file": "wfl-girls.csv"
+    },
+    {
+      "indicator": "weight_for_height",
+      "sex": "male",
+      "xUnit": "cm",
+      "file": "wfh-boys.csv"
+    },
+    {
+      "indicator": "weight_for_height",
+      "sex": "female",
+      "xUnit": "cm",
+      "file": "wfh-girls.csv"
+    }
+  ]
+}

@@ -12,14 +12,16 @@ This software shows growth percentiles, vaccine due dates and dose suggestions t
 
 | Dataset | Folder | Source to obtain | Format | Status |
 |---|---|---|---|---|
-| WHO Child Growth Standards 0–5 y (LMS tables: weight-for-age, length/height-for-age, weight-for-length/height, BMI-for-age, head circumference-for-age) | `reference-data/growth/who-0-5/` | WHO website (official downloadable tables) | CSV | Not added |
-| WHO Growth Reference 5–19 y (height-for-age, BMI-for-age, weight-for-age to 10 y) | `reference-data/growth/who-5-19/` | WHO website | CSV | Not added |
+| WHO Child Growth Standards 0–5 y (LMS tables: weight-for-age, length/height-for-age, weight-for-length/height, BMI-for-age, head circumference-for-age) | `reference-data/growth/who-0-5/` | WHO website (official downloadable tables) | CSV | Draft added, not signed off |
+| WHO Growth Reference 5–19 y (height-for-age, BMI-for-age, weight-for-age to 10 y) | `reference-data/growth/who-5-19/` | WHO website | CSV | Draft added, not signed off |
 | Preterm growth charts | `reference-data/growth/preterm/` | To be chosen by advising pediatrician (check licensing) | CSV | Not decided |
-| DOH Expanded Program on Immunization schedule | `reference-data/immunization/doh-epi/` | DOH official issuance | JSON (see format below) | Not added |
-| PPS / PIDSP / PFV Childhood Immunization Schedule (latest year) | `reference-data/immunization/pps-pidsp/` | Official PPS/PIDSP publication | JSON | Not added |
+| DOH Expanded Program on Immunization schedule | `reference-data/immunization/doh-epi/` | DOH official issuance | JSON (see format below) | Draft from secondary sources, not signed off |
+| PPS / PIDSP / PFV Childhood Immunization Schedule (latest year) | `reference-data/immunization/pps-pidsp/` | Official PPS/PIDSP publication | JSON | Draft added, not signed off |
 | ICD-10 codes | `reference-data/icd10/` | WHO / DOH-adopted ICD-10 list | CSV | Not added |
 | Drug list (generic names, forms, strengths) | `reference-data/drugs/` | Philippine National Formulary / FDA registered products | CSV | Not added |
-| Pediatric dosing rules (mg/kg, max doses) | `reference-data/dosing/` | Pediatrician-approved references | JSON | Not added |
+| Pediatric dosing rules (mg/kg, max doses) | `reference-data/dosing/` | Pediatrician-approved references | JSON | Two draft rules, not signed off |
+
+Drafts wait for the pediatrician's corrections on `docs/REFERENCE_DATA_REVIEW.md`. A draft is copied from a named source, never typed from memory, says DRAFT in its `source`, and has no sign-off entry, so the app ignores it.
 
 ## Immunization schedule format (finalised in M6)
 

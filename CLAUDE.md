@@ -98,6 +98,9 @@ Before starting any task, read:
 - The reminder job reads candidates only through `reminder_appointment_candidates` and `reminder_vaccine_candidates`, which enforce consent. Do not query guardians directly from the job.
 - When a page shows the same form several times, give each `Field`, `SelectField` and `TextAreaField` its own `id`.
 
+## Reference data drafts
+- Files in `reference-data/` may be drafts awaiting the pediatrician (`docs/REFERENCE_DATA_REVIEW.md`). A draft is copied from a named source, says DRAFT in its `source`, and has no `SIGNOFF.json` entry. Never add a sign-off entry yourself, and never fill a gap in a draft from memory.
+
 ## Conventions set in M9
 - Owners and doctors must have passed two-step sign-in for any RLS helper to count them as members. Database tests sign in with `'aal', 'aal2'` in the fake token; use `tests.login_password_only()` to prove a first-step session is locked out.
 - Scripts under `scripts/` sign in as an ordinary user. They never use the service-role key and refuse non-local databases.

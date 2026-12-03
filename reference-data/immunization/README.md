@@ -1,6 +1,6 @@
 # Immunization schedules
 
-**Status: not added.** Until a schedule is added and signed off, the app records doses but cannot say which doses are due, overdue or upcoming, and it says so on screen.
+**Status: drafts added, not signed off.** `schedule-2026-draft1.json` in each folder is a draft for the pediatrician to correct (review sheet: `docs/REFERENCE_DATA_REVIEW.md`). Until a schedule is signed off, the app records doses but cannot say which doses are due, overdue or upcoming, and it says so on screen.
 
 ## Folders
 

@@ -1,6 +1,6 @@
 # Growth reference tables
 
-**Status: not added.** Until these files are added and signed off, growth charts plot the child's own measurements only, with no reference curves, percentiles or z-scores.
+**Status: draft added, not signed off.** `who-0-5/` and `who-5-19/` hold the WHO tables, copied by program from WHO's own `anthro` and `anthroplus` packages (see each `manifest.json`). `checks.csv` is still missing. Review sheet: `docs/REFERENCE_DATA_REVIEW.md`. Until the files are signed off, growth charts plot the child's own measurements only, with no reference curves, percentiles or z-scores.
 
 ## Folders
 
