@@ -198,7 +198,8 @@ select public.register_patient(
   p_guardian_name => 'Testparent Sample', p_guardian_relationship => 'Mother',
   p_guardian_mobile => '+639170000001');
 select tests.logout();
-select is((select count(*) from public.guardians where mobile = '+639170000001'), 2::bigint,
+select is((select count(*) from public.guardians where mobile = '+639170000001'
+  and clinic_id in (select id from ids where key in ('clinic_a', 'clinic_b'))), 2::bigint,
   'the same family at two clinics is two separate guardian records');
 
 select * from finish();

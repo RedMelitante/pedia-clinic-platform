@@ -19,7 +19,7 @@ export type NavItem = {
 export const navItems: NavItem[] = [
   { labelKey: "nav.today", icon: ClipboardList, path: "" },
   { labelKey: "nav.patients", icon: Users, path: "/patients" },
-  { labelKey: "nav.appointments", icon: CalendarDays },
+  { labelKey: "nav.appointments", icon: CalendarDays, path: "/appointments" },
   { labelKey: "nav.reports", icon: BarChart3 },
   { labelKey: "nav.settings", icon: Settings, path: "/settings" },
 ];

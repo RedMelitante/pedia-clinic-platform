@@ -46,10 +46,16 @@ Notes from M2:
 - Age display thresholds and the typing-mistake limits on birth details need the pediatrician's review (D19, D20).
 
 ### M3 — Appointments and queue
-- [ ] Doctor calendar (day/week), visit types
-- [ ] Book siblings together
-- [ ] Walk-ins; today's queue board with statuses
-- [ ] Doctor "next patient" view
+- [x] Doctor calendar (day/week), visit types
+- [x] Book siblings together
+- [x] Walk-ins; today's queue board with statuses
+- [x] Doctor "next patient" view
+
+Notes from M3:
+- The calendar is an agenda list per day and per week, not a drag-and-drop time grid. A grid can come with the redesign.
+- Appointments can be cancelled but not rescheduled in place yet (cancel and book again).
+- The Today page refreshes itself every 30 seconds; it does not use live push updates.
+- No clinic hours or per-doctor schedules yet, so any time can be booked and overlaps are allowed (D26).
 
 ### M4 — Visits and vitals
 - [ ] Visit templates (well-child, sick, vaccine) + per-clinic editing

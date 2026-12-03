@@ -68,3 +68,8 @@ Before starting any task, read:
 - Multi-row operations go through SQL functions (`create_clinic`, `create_invite`, `accept_invite`) rather than several client calls.
 - Database tests sign in as fake users with the `tests.login()` helper pattern in `supabase/tests/010_*.sql`.
 - Local setup: `pnpm db:start` then `pnpm env:local` writes `.env.local`.
+
+## Conventions set in M3
+- Screens are split so a redesign only touches presentation: pages load data and pass plain props to components such as `components/queue-board.tsx` and `components/patient-picker.tsx`; shared reads live in `lib/queries.ts`.
+- Clinic-day logic (today's queue, day and week ranges) uses the Manila helpers in `lib/time.ts` (`manilaIsoDate`, `manilaDayRangeUtc`, `manilaDateTimeToUtc`), never the server's local date.
+- SQL functions that create rows (`book_appointments`, `add_to_queue`) write their own `audit_log` rows; status updates call `recordAudit()`.

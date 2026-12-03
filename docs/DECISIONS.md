@@ -54,6 +54,14 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D23 — Registration rights.** Doctors and secretaries register and edit patients and guardians; a non-doctor owner can read but not write (extends D1).
 - **D24 — Allergies.** Free text list as written by the clinic, shown in red on every patient header. A coded allergy list would need signed-off reference data.
 
+## Decided during M3 (2026-12-03)
+
+- **D25 — Who runs the schedule.** Any active clinic member (owner, doctor, secretary) can book, cancel, mark arrivals and move patients through the queue. Scheduling is front-desk work, not a clinical record. Only doctors see the "next patient" card.
+- **D26 — Overlapping bookings are allowed.** Many Philippine pedia clinics run first-come-first-served within a clinic session and book siblings into one slot, so the app does not block two bookings at the same time. Queue numbers decide the order on the day.
+- **D27 — Queue rules.** One queue per clinic per Manila calendar day, numbered from 1 in arrival order. A child can be in the active queue only once a day. Steps: waiting, with doctor, billing, finished. Finishing completes the linked appointment.
+- **D28 — Visit types.** Well-child check, sick visit, vaccine only, follow-up. Default length 15 minutes (10 to 60 offered).
+- **D29 — Booking notes are not clinical.** The notes box on a booking is for the front desk (for example "bring baby book") and says so on the form. Medical details belong in the visit note (M4).
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |
