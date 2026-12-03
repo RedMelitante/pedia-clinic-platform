@@ -98,11 +98,21 @@ Notes from M6:
 - Clinics cannot yet choose which schedule(s) to show; every signed-off schedule is shown.
 
 ### M7 — Prescriptions, certificates, documents
-- [ ] Prescription editor, favourites, dangerous-drug flag
-- [ ] Dose helper (only with signed-off rules) showing calculation steps
-- [ ] Prescription PDF with doctor header and signature
-- [ ] Certificate templates (med cert, fit-to-school, clearance) + PDF
-- [ ] Attachments upload (private bucket, signed URLs)
+- [x] Prescription editor, favourites, dangerous-drug flag
+- [x] Dose helper (only with signed-off rules) showing calculation steps — built; **the dosing rules themselves are still missing**, so the helper is switched off
+- [x] Prescription PDF with doctor header and signature — as a print view (the browser saves it as PDF)
+- [x] Certificate templates (med cert, fit-to-school, clearance) + PDF — as a print view
+- [x] Attachments upload (private bucket, signed URLs)
+
+Notes from M7:
+- **No dosing rules and no drug list yet.** The doctor types every medicine and dose. Adding a signed-off rules file turns the dose helper on with no code change (`reference-data/dosing/README.md`).
+- Prescriptions and certificates print through the browser (which can also save a PDF). No PDF library was added (D47).
+- Medicines flagged as dangerous drugs are kept in the chart but never printed; the screen tells the doctor to use the official DOH form. The exact rules need the lawyer's and pediatrician's sign-off (D48).
+- A doctor must have a PRC licence number in their profile before finalising a prescription or issuing a certificate.
+- The built-in certificate wording is a plain starting point that needs the pediatrician's review (D50). Each clinic can replace it in Settings.
+- A final prescription or an issued certificate cannot be edited. A prescription can be voided; a certificate can be taken off the chart and issued again.
+- Attachments are PDF, PNG or JPEG up to 10 MB. There is no virus scanning yet; that goes on the M9 security review list.
+- Only the signing doctor sees their signature image on screen; when someone else prints, the doctor signs by hand.
 
 ### M8 — Billing, reminders, reports
 - [ ] Price list, charges, payments (cash, GCash, Maya, card, HMO with LOA no.)

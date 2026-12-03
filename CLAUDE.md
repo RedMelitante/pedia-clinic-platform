@@ -83,3 +83,9 @@ Before starting any task, read:
 - `ActionForm` keeps typed values after an error; pass `resetOnSuccess` on "add another" forms.
 - Fields that say who verified or gave something are stamped by database triggers from `auth.uid()`, never trusted from the client.
 - Printable pages use `print:hidden` on controls and `PrintButton` with `auditPrint` so every print is audited.
+
+## Conventions set in M7
+- Printed documents use `components/doctor-letterhead.tsx` (`DoctorLetterhead`, `SignatureBlock`) with `loadDoctorHeader()` from `lib/queries.ts`.
+- Signing a document (final prescription, certificate) needs the doctor's PRC number; the database triggers enforce it and actions map the error to `errors.prcMissing`.
+- Private files: store under `<clinic_id>/<patient_id>/...` in the `attachments` bucket and open them only through a route handler that calls `requireClinic`, audits, and redirects to a one-minute signed URL.
+- When a page shows the same form several times, give each `TextAreaField` its own `id`.

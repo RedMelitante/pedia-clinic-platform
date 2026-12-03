@@ -75,3 +75,39 @@ export async function listMemberNames(
     .eq("clinic_id", clinicId);
   return new Map((data ?? []).map((row) => [row.user_id, row.display_name]));
 }
+
+/**
+ * A doctor's printed header, and a short-lived link to their signature image.
+ * Storage only lets a doctor read their own signature, so the link is absent
+ * when someone else opens the page (they sign by hand).
+ */
+export async function loadDoctorHeader(
+  supabase: Client,
+  doctorId: string,
+  viewerId: string,
+) {
+  const { data: profile } = await supabase
+    .from("doctor_profiles")
+    .select("full_name, specialty, prc_no, ptr_no, s2_no, signature_path")
+    .eq("user_id", doctorId)
+    .maybeSingle();
+  if (!profile) return undefined;
+  const signatureUrl =
+    viewerId === doctorId && profile.signature_path
+      ? (
+          await supabase.storage
+            .from("signatures")
+            .createSignedUrl(profile.signature_path, 120)
+        ).data?.signedUrl
+      : undefined;
+  return {
+    doctor: {
+      fullName: profile.full_name,
+      specialty: profile.specialty,
+      prcNo: profile.prc_no,
+      ptrNo: profile.ptr_no,
+      s2No: profile.s2_no,
+    },
+    signatureUrl,
+  };
+}

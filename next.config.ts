@@ -5,6 +5,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Signed-off clinical reference files are read at run time (lib/clinical/reference.ts).
   outputFileTracingIncludes: { "/**": ["./reference-data/**"] },
+  // Attachments (up to 10 MB) are uploaded through a server action.
+  experimental: {
+    serverActions: { bodySizeLimit: "12mb" },
+    proxyClientMaxBodySize: "12mb",
+  },
   turbopack: {
     rules: {
       "*.css": {

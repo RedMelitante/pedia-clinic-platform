@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { removeDocument, uploadAttachment } from "@/app/actions/documents";
 import { addGuardian, updateConsent } from "@/app/actions/patients";
+import { createPrescription } from "@/app/actions/prescriptions";
 import { startVisit } from "@/app/actions/visits";
 import { ActionForm } from "@/components/action-form";
-import { CheckField, SelectField } from "@/components/field";
+import { CheckField, Field, SelectField } from "@/components/field";
 import { GuardianFields } from "@/components/guardian-fields";
 import { PatientSummary } from "@/components/patient-summary";
 import { VitalsList } from "@/components/vitals-list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { recordAudit } from "@/lib/audit";
+import { CERTIFICATE_TYPES } from "@/lib/certificates";
 import { requireClinic } from "@/lib/auth";
 import { t } from "@/lib/i18n";
 import { ageToday, fullName } from "@/lib/patients";
@@ -120,6 +123,24 @@ export default async function PatientPage({
       .eq("patient_id", patientId)
       .is("deleted_at", null),
     loadSchedules(),
+  ]);
+  const [{ data: prescriptions }, { data: documents }] = await Promise.all([
+    supabase
+      .from("prescriptions")
+      .select("id, status, created_at, prescription_items(id, deleted_at)")
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .is("deleted_at", null)
+      .order("created_at", { ascending: false })
+      .limit(20),
+    supabase
+      .from("documents")
+      .select("id, type, title, issued_at")
+      .eq("clinic_id", clinicId)
+      .eq("patient_id", patientId)
+      .is("deleted_at", null)
+      .order("issued_at", { ascending: false })
+      .limit(30),
   ]);
   const doseForecast = forecast(
     patient,
@@ -289,6 +310,166 @@ export default async function PatientPage({
           </Button>
         </CardContent>
       </Card>
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card data-testid="prescription-card">
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("prescriptions.title")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            {(prescriptions ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t("prescriptions.none")}</p>
+            ) : (
+              <ul className="flex flex-col divide-y" data-testid="prescription-list">
+                {(prescriptions ?? []).map((rx) => (
+                  <li key={rx.id}>
+                    <Link
+                      href={`/c/${clinicId}/patients/${patientId}/prescriptions/${rx.id}`}
+                      className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 py-2 font-medium text-primary underline-offset-4 hover:underline"
+                    >
+                      <span>
+                        {t("prescriptions.listItem", {
+                          date: formatManilaDate(rx.created_at),
+                          count: rx.prescription_items.filter(
+                            (item) => item.deleted_at === null,
+                          ).length,
+                        })}
+                      </span>
+                      <span className="text-sm font-normal text-muted-foreground">
+                        {t(`prescriptions.status.${rx.status}`)}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {isDoctor ? (
+              <ActionForm action={createPrescription} submitLabel="prescriptions.new">
+                <input type="hidden" name="clinicId" value={clinicId} />
+                <input type="hidden" name="patientId" value={patientId} />
+              </ActionForm>
+            ) : null}
+          </CardContent>
+        </Card>
+
+        <Card data-testid="document-card">
+          <CardHeader>
+            <CardTitle>
+              <h2>{t("documents.title")}</h2>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            {(documents ?? []).length === 0 ? (
+              <p className="text-sm text-muted-foreground">{t("documents.none")}</p>
+            ) : (
+              <ul className="flex flex-col divide-y" data-testid="document-list">
+                {(documents ?? []).map((doc) => (
+                  <li
+                    key={doc.id}
+                    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2"
+                  >
+                    <div className="flex flex-col">
+                      {doc.type === "attachment" ? (
+                        <a
+                          href={`/c/${clinicId}/patients/${patientId}/documents/${doc.id}/file`}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
+                        >
+                          {doc.title}
+                        </a>
+                      ) : (
+                        <Link
+                          href={`/c/${clinicId}/patients/${patientId}/documents/${doc.id}`}
+                          className="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline"
+                        >
+                          {doc.title}
+                        </Link>
+                      )}
+                      <span className="text-sm text-muted-foreground">
+                        {t(`documents.types.${doc.type}`)} ·{" "}
+                        {t("documents.issuedOn", {
+                          date: formatManilaDate(doc.issued_at),
+                        })}
+                      </span>
+                    </div>
+                    {isDoctor ? (
+                      <ActionForm
+                        action={removeDocument}
+                        submitLabel="documents.remove"
+                        submitVariant="outline"
+                        className="flex flex-col gap-1"
+                      >
+                        <input type="hidden" name="clinicId" value={clinicId} />
+                        <input type="hidden" name="patientId" value={patientId} />
+                        <input type="hidden" name="documentId" value={doc.id} />
+                      </ActionForm>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {isDoctor ? (
+              <form
+                action={`/c/${clinicId}/patients/${patientId}/documents/new`}
+                method="get"
+                className="flex flex-wrap items-end gap-2 border-t pt-4"
+              >
+                <div className="flex min-w-48 flex-1 flex-col gap-1.5">
+                  <label htmlFor="certificate-type" className="text-sm font-medium">
+                    {t("documents.newCertificate")}
+                  </label>
+                  <select
+                    id="certificate-type"
+                    name="type"
+                    defaultValue="med_cert"
+                    className="h-11 w-full rounded-md border border-input bg-transparent px-3 text-base"
+                  >
+                    {CERTIFICATE_TYPES.map((type) => (
+                      <option key={type} value={type}>
+                        {t(`documents.types.${type}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <Button type="submit" variant="outline">
+                  {t("documents.start")}
+                </Button>
+              </form>
+            ) : null}
+            {canVitals ? (
+              <div className="border-t pt-4">
+                <h3 className="mb-3 font-medium">{t("documents.upload")}</h3>
+                <ActionForm
+                  resetOnSuccess
+                  action={uploadAttachment}
+                  submitLabel="documents.uploadButton"
+                  submitVariant="outline"
+                >
+                  <input type="hidden" name="clinicId" value={clinicId} />
+                  <input type="hidden" name="patientId" value={patientId} />
+                  <Field
+                    name="title"
+                    label={t("documents.fileTitle")}
+                    hint={t("documents.fileTitleHint")}
+                    required
+                    maxLength={160}
+                  />
+                  <Field
+                    name="file"
+                    label={t("documents.file")}
+                    type="file"
+                    accept="application/pdf,image/png,image/jpeg"
+                    required
+                  />
+                </ActionForm>
+              </div>
+            ) : null}
+          </CardContent>
+        </Card>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

@@ -353,6 +353,125 @@ export type Database = {
         };
         Relationships: [];
       };
+      document_templates: {
+        Row: {
+          body: string;
+          clinic_id: string;
+          created_at: string;
+          id: string;
+          type: Database["public"]["Enums"]["document_type"];
+          updated_at: string;
+          updated_by: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          body: string;
+          clinic_id: string;
+          created_at?: string;
+          id?: string;
+          type: Database["public"]["Enums"]["document_type"];
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Update: {
+          body?: string;
+          clinic_id?: string;
+          created_at?: string;
+          id?: string;
+          type?: Database["public"]["Enums"]["document_type"];
+          updated_at?: string;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "document_templates_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      documents: {
+        Row: {
+          body: string | null;
+          clinic_id: string;
+          created_at: string;
+          deleted_at: string | null;
+          file_mime: string | null;
+          file_path: string | null;
+          file_size: number | null;
+          id: string;
+          issued_at: string;
+          issued_by: string;
+          patient_id: string;
+          printed_at: string | null;
+          title: string;
+          type: Database["public"]["Enums"]["document_type"];
+          updated_at: string;
+          visit_id: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          body?: string | null;
+          clinic_id: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          file_mime?: string | null;
+          file_path?: string | null;
+          file_size?: number | null;
+          id?: string;
+          issued_at?: string;
+          issued_by?: string;
+          patient_id: string;
+          printed_at?: string | null;
+          title: string;
+          type: Database["public"]["Enums"]["document_type"];
+          updated_at?: string;
+          visit_id?: string | null;
+        };
+        Update: {
+          body?: string | null;
+          clinic_id?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          file_mime?: string | null;
+          file_path?: string | null;
+          file_size?: number | null;
+          id?: string;
+          issued_at?: string;
+          issued_by?: string;
+          patient_id?: string;
+          printed_at?: string | null;
+          title?: string;
+          type?: Database["public"]["Enums"]["document_type"];
+          updated_at?: string;
+          visit_id?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "documents_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "documents_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "documents_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
       guardians: {
         Row: {
           clinic_id: string;
@@ -642,6 +761,225 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "clinics";
             referencedColumns: ["id"];
+          },
+        ];
+      };
+      prescription_favourites: {
+        Row: {
+          brand_name: string | null;
+          clinic_id: string;
+          created_at: string;
+          deleted_at: string | null;
+          doctor_id: string;
+          dose: string | null;
+          duration: string | null;
+          form: string | null;
+          frequency: string | null;
+          generic_name: string;
+          id: string;
+          instructions: string | null;
+          is_dangerous_drug: boolean;
+          quantity: string | null;
+          strength: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          brand_name?: string | null;
+          clinic_id: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          doctor_id?: string;
+          dose?: string | null;
+          duration?: string | null;
+          form?: string | null;
+          frequency?: string | null;
+          generic_name: string;
+          id?: string;
+          instructions?: string | null;
+          is_dangerous_drug?: boolean;
+          quantity?: string | null;
+          strength?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          brand_name?: string | null;
+          clinic_id?: string;
+          created_at?: string;
+          deleted_at?: string | null;
+          doctor_id?: string;
+          dose?: string | null;
+          duration?: string | null;
+          form?: string | null;
+          frequency?: string | null;
+          generic_name?: string;
+          id?: string;
+          instructions?: string | null;
+          is_dangerous_drug?: boolean;
+          quantity?: string | null;
+          strength?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "prescription_favourites_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      prescription_items: {
+        Row: {
+          brand_name: string | null;
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          dose: string | null;
+          dose_calc: Json | null;
+          duration: string | null;
+          form: string | null;
+          frequency: string | null;
+          generic_name: string;
+          id: string;
+          instructions: string | null;
+          is_dangerous_drug: boolean;
+          position: number;
+          prescription_id: string;
+          quantity: string | null;
+          strength: string | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          brand_name?: string | null;
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          dose?: string | null;
+          dose_calc?: Json | null;
+          duration?: string | null;
+          form?: string | null;
+          frequency?: string | null;
+          generic_name: string;
+          id?: string;
+          instructions?: string | null;
+          is_dangerous_drug?: boolean;
+          position?: number;
+          prescription_id: string;
+          quantity?: string | null;
+          strength?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          brand_name?: string | null;
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          dose?: string | null;
+          dose_calc?: Json | null;
+          duration?: string | null;
+          form?: string | null;
+          frequency?: string | null;
+          generic_name?: string;
+          id?: string;
+          instructions?: string | null;
+          is_dangerous_drug?: boolean;
+          position?: number;
+          prescription_id?: string;
+          quantity?: string | null;
+          strength?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "prescription_items_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "prescription_items_prescription_id_clinic_id_fkey";
+            columns: ["prescription_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "prescriptions";
+            referencedColumns: ["id", "clinic_id"];
+          },
+        ];
+      };
+      prescriptions: {
+        Row: {
+          clinic_id: string;
+          created_at: string;
+          created_by: string | null;
+          deleted_at: string | null;
+          doctor_id: string;
+          finalized_at: string | null;
+          id: string;
+          patient_id: string;
+          printed_at: string | null;
+          status: Database["public"]["Enums"]["prescription_status"];
+          updated_at: string;
+          visit_id: string | null;
+          weight_used_g: number | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          clinic_id: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          doctor_id?: string;
+          finalized_at?: string | null;
+          id?: string;
+          patient_id: string;
+          printed_at?: string | null;
+          status?: Database["public"]["Enums"]["prescription_status"];
+          updated_at?: string;
+          visit_id?: string | null;
+          weight_used_g?: number | null;
+        };
+        Update: {
+          clinic_id?: string;
+          created_at?: string;
+          created_by?: string | null;
+          deleted_at?: string | null;
+          doctor_id?: string;
+          finalized_at?: string | null;
+          id?: string;
+          patient_id?: string;
+          printed_at?: string | null;
+          status?: Database["public"]["Enums"]["prescription_status"];
+          updated_at?: string;
+          visit_id?: string | null;
+          weight_used_g?: number | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "prescriptions_clinic_id_fkey";
+            columns: ["clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "clinics";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "prescriptions_patient_id_clinic_id_fkey";
+            columns: ["patient_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "patients";
+            referencedColumns: ["id", "clinic_id"];
+          },
+          {
+            foreignKeyName: "prescriptions_visit_id_clinic_id_fkey";
+            columns: ["visit_id", "clinic_id"];
+            isOneToOne: false;
+            referencedRelation: "visits";
+            referencedColumns: ["id", "clinic_id"];
           },
         ];
       };
@@ -993,6 +1331,7 @@ export type Database = {
         };
         Returns: string;
       };
+      attachment_clinic: { Args: { p_name: string }; Returns: string };
       book_appointments: {
         Args: {
           p_clinic_id: string;
@@ -1103,8 +1442,10 @@ export type Database = {
     Enums: {
       appointment_status: "booked" | "arrived" | "completed" | "cancelled" | "no_show";
       clinic_role: "owner" | "doctor" | "secretary";
+      document_type: "med_cert" | "fit_to_school" | "clearance" | "attachment";
       dose_source: "clinic_stock" | "brought_by_parent" | "given_elsewhere";
       member_status: "invited" | "active" | "removed";
+      prescription_status: "draft" | "final" | "void";
       queue_status: "waiting" | "with_doctor" | "billing" | "finished" | "cancelled";
       sex: "male" | "female";
       visit_status: "open" | "locked";
@@ -1224,8 +1565,10 @@ export const Constants = {
     Enums: {
       appointment_status: ["booked", "arrived", "completed", "cancelled", "no_show"],
       clinic_role: ["owner", "doctor", "secretary"],
+      document_type: ["med_cert", "fit_to_school", "clearance", "attachment"],
       dose_source: ["clinic_stock", "brought_by_parent", "given_elsewhere"],
       member_status: ["invited", "active", "removed"],
+      prescription_status: ["draft", "final", "void"],
       queue_status: ["waiting", "with_doctor", "billing", "finished", "cancelled"],
       sex: ["male", "female"],
       visit_status: ["open", "locked"],

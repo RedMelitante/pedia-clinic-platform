@@ -116,17 +116,26 @@ export function SelectField({ name, label, required, children, ...props }: Selec
   );
 }
 
-type TextAreaProps = Omit<ComponentProps<"textarea">, "id"> & {
+type TextAreaProps = ComponentProps<"textarea"> & {
   name: string;
   label: string;
   hint?: string;
+  /** Set when a page has several fields with the same name. */
+  id?: string;
 };
 
-export function TextAreaField({ name, label, hint, required, ...props }: TextAreaProps) {
+export function TextAreaField({
+  name,
+  label,
+  hint,
+  required,
+  id = name,
+  ...props
+}: TextAreaProps) {
   const error = useFieldError(name);
   return (
     <div className="flex flex-col gap-1.5">
-      <Label htmlFor={name}>
+      <Label htmlFor={id}>
         {label}
         {required ? null : (
           <span className="font-normal text-muted-foreground">
@@ -135,7 +144,7 @@ export function TextAreaField({ name, label, hint, required, ...props }: TextAre
         )}
       </Label>
       <textarea
-        id={name}
+        id={id}
         name={name}
         required={required}
         rows={3}
