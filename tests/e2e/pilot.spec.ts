@@ -4,9 +4,7 @@ import { en } from "../../lib/i18n/en";
 import { expectNoSidewaysScroll, expectTouchTargets, setUpClinic } from "./helpers";
 
 // All people here are fake.
-test("legal pages are open to everyone and say they are placeholders", async ({
-  page,
-}) => {
+test("legal pages are open to everyone and say they are drafts", async ({ page }) => {
   const response = await page.goto("/sign-in");
   const headers = response!.headers();
   expect(headers["content-security-policy"]).toContain("frame-ancestors 'none'");
@@ -15,9 +13,8 @@ test("legal pages are open to everyone and say they are placeholders", async ({
 
   await page.getByRole("link", { name: en.legal.privacy }).click();
   await expect(page.getByRole("heading", { name: en.legal.privacy })).toBeVisible();
-  await expect(page.getByTestId("legal-placeholder")).toContainText(
-    en.legal.placeholderTitle,
-  );
+  await expect(page.getByTestId("legal-draft")).toContainText(en.legal.draftTitle);
+  await expect(page.getByRole("heading", { level: 2 }).first()).toBeVisible();
   await expectTouchTargets(page);
   await expectNoSidewaysScroll(page);
   await page.getByRole("link", { name: en.legal.dpa }).click();

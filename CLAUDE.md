@@ -104,4 +104,4 @@ Before starting any task, read:
 ## Conventions set in M9
 - Owners and doctors must have passed two-step sign-in for any RLS helper to count them as members. Database tests sign in with `'aal', 'aal2'` in the fake token; use `tests.login_password_only()` to prove a first-step session is locked out.
 - Scripts under `scripts/` sign in as an ordinary user. They never use the service-role key and refuse non-local databases.
-- Legal text, like clinical content, is never drafted here: pages stay marked as placeholders until the adviser's text arrives.
+- Legal text lives in `lib/i18n/legal-en.ts`. The owner asked for drafts for the adviser to edit; a document stays `status: "draft"` (and its page shows the draft warning) until the adviser approves it. Never mark one final yourself, and leave liability, fees, retention and legal-basis blanks for the adviser.

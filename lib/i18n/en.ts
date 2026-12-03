@@ -801,9 +801,10 @@ export const en = {
     privacy: "Privacy notice",
     terms: "Terms of use",
     dpa: "Data Processing Agreement",
-    placeholderTitle: "Not yet written",
-    placeholder:
-      "This page is a placeholder. The final text must come from the clinic platform's legal adviser before any real patient data is entered. Do not use this system with real patients until this page has been replaced.",
+    draftTitle: "Draft, not yet in force",
+    draft:
+      "This text is a draft waiting for review by the platform's legal adviser. Words in [SQUARE BRACKETS] are still to be filled in. Do not use this system with real patients until this warning is gone.",
+    effective: "In effect from {date}.",
     back: "Back to sign in",
   },
 } as const;
