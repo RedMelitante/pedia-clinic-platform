@@ -134,7 +134,7 @@ Notes from M8:
 ### M9 — Pilot readiness
 - [x] Seed script with fake demo clinic (`pnpm db:seed`, local database only)
 - [x] Onboarding flow for a new clinic (import patients from CSV)
-- [ ] Privacy notice, terms, Data Processing Agreement pages (text from legal adviser) — pages exist as clearly marked placeholders; **the text itself is still missing**
+- [ ] Privacy notice, terms, Data Processing Agreement pages (text from legal adviser) — drafts for the adviser are on the pages, marked "Draft, not yet in force" (D67); **the adviser's review is still missing**
 - [x] Security review: RLS audit, dependency audit, headers, rate limits — see `docs/SECURITY_REVIEW.md`; ten open items listed there
 - [ ] Staging → production deploy; backups verified — needs the owner's Supabase and Vercel accounts; checklist in `docs/DEPLOY.md`
 - [ ] Pilot with advising pediatrician's clinic

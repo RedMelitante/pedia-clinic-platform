@@ -33,7 +33,7 @@ Growth tables, ICD-10, vaccine schedules and dosing rules are files in
 that also adds the pediatrician's entry to `reference-data/SIGNOFF.json`.
 
 ## Pilot checklist
-- [ ] Legal pages replaced with the adviser's text (`app/legal/[slug]/page.tsx`)
+- [ ] Legal drafts reviewed by the adviser and marked final (`lib/i18n/legal-en.ts`), with every [BLANK] filled
 - [ ] Data Processing Agreement signed with the pilot clinic
 - [ ] Pediatrician sign-offs for the datasets the pilot will use
 - [ ] Security review open items 1, 2, 5, 8, 9 closed (`docs/SECURITY_REVIEW.md`)
