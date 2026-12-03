@@ -108,6 +108,14 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 - **D59 — Vaccine reminder timing.** "Due soon": a dose is recommended within the next N days (default 7). "Overdue": the forecaster marks a dose overdue and N days (default 7) have passed since its recommended date. One message per child, guardian and due date, however many vaccines fall on that date. **NEEDS SIGN-OFF (pediatrician)** together with the schedules.
 - **D60 — SMS provider.** Semaphore behind `MessagingProvider` (`lib/messaging/`). The API key lives only in the reminder job's secrets. The job is a Supabase Edge Function and is the only code that uses the service-role key.
 
+## Decided during M9 (2026-12-03)
+
+- **D61 — Two-step sign-in in the database.** `is_clinic_member` and `has_clinic_role` treat an owner or doctor without a completed second step as a non-member, so every table and file policy enforces it. Before the second step a user sees only the names of their own clinics. This closes the item left open in D15. Whether secretaries must also use two-step sign-in is the owner's call (security review item 3).
+- **D62 — Patient import.** One CSV file, up to 500 children, columns listed on the import screen. All rows are checked first; one mistake means nothing is imported. A child already on file (same first name, last name and date of birth) is skipped, so a file can be imported twice safely. Guardians are matched by mobile number as in D21. Reminder consent is never imported.
+- **D63 — Legal pages are placeholders.** `/legal/privacy`, `/legal/terms` and `/legal/dpa` exist and say plainly that the text is not written. No legal wording was drafted by Claude. **NEEDS SIGN-OFF (lawyer / privacy adviser)** before any real patient data.
+- **D64 — Demo data.** `pnpm db:seed` creates a fake clinic through the same functions the app uses, never with the service-role key, and refuses to run against anything but a local database.
+- **D65 — Browser security headers.** HSTS, a Permissions-Policy that turns off camera, microphone and location, and a Content-Security-Policy limited to the app and its Supabase project. Inline scripts are still allowed because Next.js needs them without nonces; tightening this is security review item 4.
+
 ## Still open — needs a specific person
 
 | Item | Who | Needed by |
@@ -121,4 +129,7 @@ The owner asked for best-judgment decisions on the remaining gaps. Each can be r
 | Consent to process a minor's health record (beyond SMS consent), privacy notice, Data Processing Agreement, NPC registration, breach notification rules | Lawyer / privacy adviser — **NEEDS SIGN-OFF** | M9, before any real patient data |
 | Dangerous-drug prescription handling and S2 rules | Lawyer / pediatrician — **NEEDS SIGN-OFF** | M7 |
 | Semaphore account, sender name and API key for reminders | Owner | M9 |
+| Supabase (Singapore, paid plan) and Vercel accounts, domain, email service | Owner | M9 deploy |
+| Whether secretaries must use two-step sign-in; whether public sign-up stays open | Owner | Before pilot |
+| Independent security review | Owner to arrange | Before pilot |
 | Reminder wording and consent basis for SMS | Lawyer / privacy adviser — **NEEDS SIGN-OFF** | M9 |

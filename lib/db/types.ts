@@ -1775,7 +1775,9 @@ export type Database = {
         };
         Returns: boolean;
       };
+      import_patients: { Args: { p_clinic_id: string; p_rows: Json }; Returns: Json };
       is_clinic_member: { Args: { p_clinic_id: string }; Returns: boolean };
+      is_listed_member: { Args: { p_clinic_id: string }; Returns: boolean };
       link_guardian: {
         Args: {
           p_clinic_id: string;

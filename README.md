@@ -27,6 +27,15 @@ pnpm env:local                 # writes .env.local with the local API URL and pu
 pnpm dev                       # http://localhost:3000
 ```
 
+## Try it with a fake demo clinic
+
+```
+pnpm db:start && pnpm env:local && pnpm db:seed
+pnpm dev
+```
+
+`pnpm db:seed` prints a sign-in email, a password and a two-step key to add to an authenticator app. Everything it creates is fake. It only works on the local database; `pnpm db:migrate` wipes it.
+
 ## Commands
 
 | Command | What it does |

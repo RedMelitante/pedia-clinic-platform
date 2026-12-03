@@ -29,7 +29,7 @@ language plpgsql set search_path = '' as $$
 declare v_id uuid := tests.uid(p_email);
 begin
   perform set_config('request.jwt.claims',
-    json_build_object('sub', v_id, 'email', p_email, 'role', 'authenticated')::text, true);
+    json_build_object('sub', v_id, 'email', p_email, 'role', 'authenticated', 'aal', 'aal2')::text, true);
   perform set_config('request.jwt.claim.sub', v_id::text, true);
   perform set_config('role', 'authenticated', true);
 end;

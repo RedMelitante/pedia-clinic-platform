@@ -132,12 +132,20 @@ Notes from M8:
 - The audit log viewer promised for M8 is not built; it moves to the M9 security work.
 
 ### M9 — Pilot readiness
-- [ ] Seed script with fake demo clinic
-- [ ] Onboarding flow for a new clinic (import patients from CSV)
-- [ ] Privacy notice, terms, Data Processing Agreement pages (text from legal adviser)
-- [ ] Security review: RLS audit, dependency audit, headers, rate limits
-- [ ] Staging → production deploy; backups verified
+- [x] Seed script with fake demo clinic (`pnpm db:seed`, local database only)
+- [x] Onboarding flow for a new clinic (import patients from CSV)
+- [ ] Privacy notice, terms, Data Processing Agreement pages (text from legal adviser) — pages exist as clearly marked placeholders; **the text itself is still missing**
+- [x] Security review: RLS audit, dependency audit, headers, rate limits — see `docs/SECURITY_REVIEW.md`; ten open items listed there
+- [ ] Staging → production deploy; backups verified — needs the owner's Supabase and Vercel accounts; checklist in `docs/DEPLOY.md`
 - [ ] Pilot with advising pediatrician's clinic
+
+Notes from M9:
+- Two-step sign-in for owners and doctors is now enforced inside the database, not only in the app.
+- Owners have an activity log screen (Settings, Activity log) showing who opened, changed or printed records.
+- The import takes one CSV of children with one guardian each. It does not import visits, vaccines or balances. If any row is wrong, nothing is imported.
+- Patients still have no delete button; soft-delete with a reason was planned for M9 and is not built.
+- Rate limiting relies on Supabase Auth's built-in limits. App-level limits and CAPTCHA are deploy-time settings (security review item 5).
+- **What stands between this build and a real pilot is listed in one place:** the "Still open" table in `docs/DECISIONS.md`, the open items in `docs/SECURITY_REVIEW.md`, and the pilot checklist in `docs/DEPLOY.md`.
 
 ## Phase 2 — Parents and growth
 - [ ] Parent portal (magic link), released records only

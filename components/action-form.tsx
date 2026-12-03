@@ -77,9 +77,14 @@ export function ActionForm({
       >
         {children}
         {state.error ? (
-          <p role="alert" className="text-sm font-medium text-destructive">
-            {t(state.error)}
-          </p>
+          <div role="alert" className="text-sm text-destructive">
+            <p className="font-medium">{t(state.error)}</p>
+            {state.detail ? (
+              <p className="mt-2 whitespace-pre-wrap" data-testid="form-error-detail">
+                {state.detail}
+              </p>
+            ) : null}
+          </div>
         ) : null}
         {state.success ? (
           <div
